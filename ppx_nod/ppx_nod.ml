@@ -1,5 +1,6 @@
 open Ppxlib
 module Builder = Ast_builder.Default
+module Util = Util
 open Util
 
 let with_loc _ f = f ()
