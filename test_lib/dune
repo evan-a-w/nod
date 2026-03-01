@@ -6,7 +6,7 @@
  (libraries
   core
   core_unix
-  vec
+  nod_vec
   nod
   nod_core
   nod_dsl

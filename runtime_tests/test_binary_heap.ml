@@ -235,8 +235,7 @@ let compile_and_execute_program_exn program expected =
 
 let%expect_test "heap create and len" =
   compile_and_execute_program_exn test_create_len_program "0";
-  [%expect
-    {| |}]
+  [%expect {| |}]
 ;;
 
 let%expect_test "heap push one" =

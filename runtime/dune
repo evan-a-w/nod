@@ -8,7 +8,7 @@
   core_unix
   nod_frontend
   nod_core
-  vec
+  nod_vec
   nod_dsl
   feel
   nod_x86_backend

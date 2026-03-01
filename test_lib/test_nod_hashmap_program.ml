@@ -80,7 +80,8 @@ let%expect_test "nod hashmap program compiles" =
   print_s (Function.to_sexp_verbose root_fn);
   let put_fn = Map.find_exn program.Program.functions "hashmap_put" in
   print_s (Function.to_sexp_verbose put_fn);
-  [%expect {|
+  [%expect
+    {|
     (hash hashmap_get hashmap_init hashmap_put root)
     ((call_conv Default)
      (root
