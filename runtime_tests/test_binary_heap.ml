@@ -276,70 +276,81 @@ let%expect_test "x86 test push pop program" =
     nod_fn_103_6:
       push rbp
       mov rbp, rsp
-      push r12
       push r13
       push r14
       push r15
-      sub rsp, 16
-      mov r13, rsi
-      mov r10, rdi
+      sub rsp, 8
+      mov r11, rsi
+      mov r13, rdi
     nod_fn_103_6___entry:
-      mov r11, rbp
-      sub r11, 48
-      mov [r11], r13
-      mov r15, r14
+      mov rcx, rbp
+      sub rcx, 32
+      mov [rcx], r11
+      mov r14, rax
+      mov r8, r15
     nod_fn_103_6__sift_up_loop:
-      mov r12, [r11]
-      cmp r12, 0
+      mov r9, [rcx]
+      cmp r9, 0
       je nod_fn_103_6__intermediate_sift_up_loop_to_sift_up_done
     nod_fn_103_6__intermediate_sift_up_loop_to_sift_up_check_parent:
       jmp nod_fn_103_6__sift_up_check_parent
     nod_fn_103_6__intermediate_sift_up_loop_to_sift_up_done:
-      mov r15, r14
+      mov r9, r15
       jmp nod_fn_103_6__sift_up_done
     nod_fn_103_6__sift_up_check_parent:
-      mov rdi, r12
+      sub rsp, 8
+      push rcx
+      mov rdi, r9
       call nod_fn_78_6
-      mov r13, rax
-      mov rdi, r10
-      mov rsi, r12
-      mov rdx, r13
+      pop rcx
+      add rsp, 8
+      mov r10, rax
+      push rcx
+      push r10
+      mov rdi, r13
+      mov rsi, r9
+      mov rdx, r10
       call nod_fn_35_6
-      mov r14, rax
-      mov r15, 0
-      cmp r14, 0
-      setl r15b
+      pop r10
+      pop rcx
+      mov r15, rax
+      mov rax, 0
       cmp r15, 0
+      setl al
+      cmp rax, 0
       je nod_fn_103_6__intermediate_sift_up_check_parent_to_sift_up_done
     nod_fn_103_6__intermediate_sift_up_check_parent_to_sift_up_swap:
       jmp nod_fn_103_6__sift_up_swap
     nod_fn_103_6__intermediate_sift_up_check_parent_to_sift_up_done:
-      mov r15, r13
+      mov r9, r10
     nod_fn_103_6__sift_up_done:
-      mov r15, 0
-      mov rax, r15
+      mov r10, 0
+      mov rax, r10
     nod_fn_103_6__nod_fn_103_6__epilogue:
-      sub rbp, 32
+      sub rbp, 24
       mov rsp, rbp
       pop r15
       pop r14
       pop r13
-      pop r12
       pop rbp
       ret
     nod_fn_103_6__sift_up_swap:
+      sub rsp, 8
+      push rcx
+      push r9
       push r10
-      push r11
-      mov rdi, r10
-      mov rsi, r12
-      mov rdx, r13
+      mov rdi, r13
+      mov rsi, r9
+      mov rdx, r10
       call nod_fn_66_6
-      mov r15, rax
-      pop r11
       pop r10
-      mov [r11], r13
-      mov r15, r12
-      mov r14, r13
+      pop r9
+      pop rcx
+      add rsp, 8
+      mov r11, rax
+      mov [rcx], r10
+      mov rax, r9
+      mov r15, r10
       jmp nod_fn_103_6__sift_up_loop
 
     .globl nod_fn_126_6
@@ -352,45 +363,50 @@ let%expect_test "x86 test push pop program" =
       push r14
       push r15
       sub rsp, 24
-      mov r12, rsi
-      mov rbx, rdi
+      mov r11, rsi
+      mov r15, rdi
     nod_fn_126_6___entry:
-      mov rcx, [rbx + 16]
-      mov r8, rbp
-      sub r8, 56
-      mov [r8], r12
-      mov r12, r15
-      mov r15, r11
-      mov r15, r13
-      mov r15, r14
+      mov rcx, [r15 + 16]
+      mov r10, rbp
+      sub r10, 56
+      mov [r10], r11
+      mov r14, rax
+      mov r12, r13
+      mov r11, rdx
+      mov r9, r8
+      mov r14, rbx
     nod_fn_126_6__sift_down_loop:
-      mov r9, [r8]
-      mov rdi, r9
+      mov r14, [r10]
+      sub rsp, 8
+      push rdx
+      mov rdi, r14
       call nod_fn_87_6
-      mov r10, rax
-      mov r15, 0
-      cmp r10, rcx
-      setl r15b
-      cmp r15, 0
+      pop rdx
+      add rsp, 8
+      mov r13, rax
+      mov r12, 0
+      cmp r13, rcx
+      setl r12b
+      cmp r12, 0
       je nod_fn_126_6__intermediate_sift_down_loop_to_sift_down_done
     nod_fn_126_6__intermediate_sift_down_loop_to_sift_down_has_left:
       jmp nod_fn_126_6__sift_down_has_left
     nod_fn_126_6__intermediate_sift_down_loop_to_sift_down_done:
-      mov r15, r11
-      mov r15, r13
-      mov r15, r14
+      mov r15, rdx
+      mov rdx, r8
+      mov r10, rbx
       jmp nod_fn_126_6__sift_down_done
     nod_fn_126_6__sift_down_has_left:
-      mov rdi, r9
+      mov rdi, r14
       call nod_fn_95_6
-      mov r11, rax
-      mov r15, 0
-      cmp r11, rcx
-      setl r15b
-      mov r12, rbp
-      sub r12, 64
-      mov [r12], r10
-      cmp r15, 0
+      mov r8, rax
+      mov r9, 0
+      cmp r8, rcx
+      setl r9b
+      mov rbx, rbp
+      sub rbx, 64
+      mov [rbx], r13
+      cmp r9, 0
       je nod_fn_126_6__intermediate_sift_down_has_left_to_sift_down_compare_with_parent
     nod_fn_126_6__intermediate_sift_down_has_left_to_sift_down_check_right:
       jmp nod_fn_126_6__sift_down_check_right
@@ -410,84 +426,100 @@ let%expect_test "x86 test push pop program" =
       pop rbp
       ret
     nod_fn_126_6__sift_down_check_right:
-      mov r15, [r12]
-      mov rdi, rbx
-      mov rsi, r11
-      mov rdx, r15
+      mov r12, [rbx]
+      sub rsp, 8
+      push rcx
+      push r8
+      push r10
+      mov rdi, r15
+      mov rsi, r8
+      mov rdx, r12
       call nod_fn_35_6
-      mov r14, rax
-      mov r15, 0
-      cmp r14, 0
-      setl r15b
-      cmp r15, 0
+      pop r10
+      pop r8
+      pop rcx
+      add rsp, 8
+      mov r12, rax
+      mov r11, 0
+      cmp r12, 0
+      setl r11b
+      cmp r11, 0
       je nod_fn_126_6__intermediate_sift_down_check_right_to_sift_down_compare_with_parent
     nod_fn_126_6__intermediate_sift_down_check_right_to_sift_down_right_smaller:
       jmp nod_fn_126_6__sift_down_right_smaller
     nod_fn_126_6__intermediate_sift_down_check_right_to_sift_down_compare_with_parent:
     nod_fn_126_6__sift_down_compare_with_parent:
-      mov r13, [r12]
-      mov rdi, rbx
-      mov rsi, r13
-      mov rdx, r9
+      mov r11, [rbx]
+      push rcx
+      push r8
+      push r10
+      push r11
+      mov rdi, r15
+      mov rsi, r11
+      mov rdx, r14
       call nod_fn_35_6
-      mov r14, rax
-      mov r15, 0
-      cmp r14, 0
-      setl r15b
-      cmp r15, 0
+      pop r11
+      pop r10
+      pop r8
+      pop rcx
+      mov r9, rax
+      mov r12, 0
+      cmp r9, 0
+      setl r12b
+      cmp r12, 0
       je nod_fn_126_6__intermediate_sift_down_compare_with_parent_to_sift_down_done
     nod_fn_126_6__intermediate_sift_down_compare_with_parent_to_sift_down_swap:
       jmp nod_fn_126_6__sift_down_swap
     nod_fn_126_6__intermediate_sift_down_compare_with_parent_to_sift_down_done:
-      mov r15, r11
-      mov r15, r13
-      mov r15, r12
+      mov r15, r8
+      mov rdx, r11
+      mov r10, rbx
       jmp nod_fn_126_6__sift_down_done
     nod_fn_126_6__sift_down_right_smaller:
-      mov [r12], r11
+      mov [rbx], r8
       jmp nod_fn_126_6__sift_down_compare_with_parent
     nod_fn_126_6__sift_down_swap:
-      push r9
+      push rcx
+      push r8
       push r10
       push r11
-      mov rdi, rbx
-      mov rsi, r9
-      mov rdx, r13
+      mov rdi, r15
+      mov rsi, r14
+      mov rdx, r11
       call nod_fn_66_6
-      mov r15, rax
       pop r11
       pop r10
-      pop r9
-      mov [r8], r13
-      mov r15, r9
-      mov r15, r10
-      mov r14, r12
+      pop r8
+      pop rcx
+      mov r9, rax
+      mov [r10], r11
+      mov rax, r14
+      mov rdx, r8
+      mov r8, r11
       jmp nod_fn_126_6__sift_down_loop
 
     .globl nod_fn_179_6
     nod_fn_179_6:
       push rbp
       mov rbp, rsp
-      push r13
+      push r12
       push r14
       push r15
       sub rsp, 8
-      mov r13, rdi
+      mov r12, rdi
     nod_fn_179_6___entry:
-      mov r15, 24
-      mov rdi, r15
+      mov r11, 24
+      mov rdi, r11
       call malloc
-      mov r15, rax
-      mov r14, r15
+      mov r14, rax
       mov r15, 8
-      mov rax, r13
+      mov rax, r12
       imul r15
-      mov r15, rax
-      mov rdi, r15
+      mov rdi, rax
       call malloc
-      mov r15, rax
-      mov [r14], r15
-      mov [r14 + 8], r13
+      mov rcx, rax
+      mov [r14], rcx
+      mov [r14 + 8], r12
       mov qword ptr [r14 + 16], 0
       mov rax, r14
     nod_fn_179_6__nod_fn_179_6__epilogue:
@@ -495,7 +527,7 @@ let%expect_test "x86 test push pop program" =
       mov rsp, rbp
       pop r15
       pop r14
-      pop r13
+      pop r12
       pop rbp
       ret
 
@@ -503,16 +535,16 @@ let%expect_test "x86 test push pop program" =
     nod_fn_196_6:
       push rbp
       mov rbp, rsp
-      push r15
+      push rbx
       sub rsp, 8
-      mov r15, rdi
+      mov rbx, rdi
     nod_fn_196_6___entry:
-      mov r15, [r15 + 16]
-      mov rax, r15
+      mov r11, [rbx + 16]
+      mov rax, r11
     nod_fn_196_6__nod_fn_196_6__epilogue:
       sub rbp, 8
       mov rsp, rbp
-      pop r15
+      pop rbx
       pop rbp
       ret
 
@@ -520,18 +552,17 @@ let%expect_test "x86 test push pop program" =
     nod_fn_203_6:
       push rbp
       mov rbp, rsp
-      push r15
+      push rbx
       sub rsp, 8
-      mov r15, rdi
+      mov rbx, rdi
     nod_fn_203_6___entry:
-      mov rdi, r15
+      mov rdi, rbx
       mov rsi, 0
       call nod_fn_25_6
-      mov r15, rax
     nod_fn_203_6__nod_fn_203_6__epilogue:
       sub rbp, 8
       mov rsp, rbp
-      pop r15
+      pop rbx
       pop rbp
       ret
 
@@ -539,38 +570,41 @@ let%expect_test "x86 test push pop program" =
     nod_fn_210_6:
       push rbp
       mov rbp, rsp
-      push r12
-      push r13
-      push r14
       push r15
-      mov r12, rsi
-      mov r13, rdi
+      sub rsp, 8
+      mov r11, rsi
+      mov r9, rdi
     nod_fn_210_6___entry:
-      mov r14, [r13 + 16]
-      mov rdi, r13
-      mov rsi, r14
+      mov rcx, [r9 + 16]
+      push rcx
+      push r11
+      mov rdi, r9
+      mov rsi, rcx
       call nod_fn_25_6
-      mov r15, rax
-      mov rdi, r12
-      mov rsi, r15
+      pop r11
+      pop rcx
+      mov r8, rax
+      push rcx
+      push r9
+      mov rdi, r11
+      mov rsi, r8
       call nod_fn_44_6
-      mov r15, rax
-      mov r15, r14
+      pop r9
+      pop rcx
+      mov r10, rax
+      mov r15, rcx
       add r15, 1
-      mov [r13 + 16], r15
-      mov rdi, r13
-      mov rsi, r14
+      mov [r9 + 16], r15
+      mov rdi, r9
+      mov rsi, rcx
       call nod_fn_103_6
       mov r15, rax
-      mov r15, 0
-      mov rax, r15
+      mov r10, 0
+      mov rax, r10
     nod_fn_210_6__nod_fn_210_6__epilogue:
-      sub rbp, 32
+      sub rbp, 8
       mov rsp, rbp
       pop r15
-      pop r14
-      pop r13
-      pop r12
       pop rbp
       ret
 
@@ -578,77 +612,91 @@ let%expect_test "x86 test push pop program" =
     nod_fn_223_6:
       push rbp
       mov rbp, rsp
+      push rbx
       push r12
       push r13
       push r14
       push r15
-      mov r10, rsi
-      mov r11, rdi
+      sub rsp, 8
+      mov r11, rsi
+      mov r13, rdi
     nod_fn_223_6___entry:
-      mov r12, [r11 + 16]
-      cmp r12, 0
+      mov rcx, [r13 + 16]
+      cmp rcx, 0
       je nod_fn_223_6__intermediate__entry_to_pop_empty
     nod_fn_223_6__intermediate__entry_to_pop_has_elements:
       jmp nod_fn_223_6__pop_has_elements
     nod_fn_223_6__intermediate__entry_to_pop_empty:
       jmp nod_fn_223_6__pop_empty
     nod_fn_223_6__pop_has_elements:
-      mov rdi, r11
-      mov rsi, 0
-      call nod_fn_25_6
-      mov r13, rax
-      push r10
+      push rcx
       push r11
       mov rdi, r13
-      mov rsi, r10
-      call nod_fn_44_6
-      mov r15, rax
+      mov rsi, 0
+      call nod_fn_25_6
       pop r11
-      pop r10
-      mov r14, r12
-      sub r14, 1
-      mov [r11 + 16], r14
-      cmp r14, 0
+      pop rcx
+      mov r8, rax
+      push rcx
+      push r8
+      mov rdi, r8
+      mov rsi, r11
+      call nod_fn_44_6
+      pop r8
+      pop rcx
+      mov r10, rax
+      mov r12, rcx
+      sub r12, 1
+      mov [r13 + 16], r12
+      cmp r12, 0
       jne nod_fn_223_6__intermediate_pop_has_elements_to_pop_sift
       jmp nod_fn_223_6__intermediate_pop_has_elements_to_pop_done
     nod_fn_223_6__pop_empty:
-      mov r15, r14
+      mov r14, r12
+      mov r12, r10
       jmp nod_fn_223_6__pop_done
     nod_fn_223_6__intermediate_pop_has_elements_to_pop_sift:
       jmp nod_fn_223_6__pop_sift
     nod_fn_223_6__intermediate_pop_has_elements_to_pop_done:
-      mov r15, r14
-      mov r14, r13
+      mov r10, r8
       jmp nod_fn_223_6__pop_done
     nod_fn_223_6__pop_sift:
-      mov rdi, r11
-      mov rsi, r14
+      sub rsp, 8
+      push r8
+      mov rdi, r13
+      mov rsi, r12
       call nod_fn_25_6
+      pop r8
+      add rsp, 8
       mov r15, rax
-      push r11
+      sub rsp, 8
+      push r8
       mov rdi, r15
-      mov rsi, r13
+      mov rsi, r8
       call nod_fn_44_6
-      mov r15, rax
-      pop r11
-      push r11
-      mov rdi, r11
+      pop r8
+      add rsp, 8
+      mov r9, rax
+      sub rsp, 8
+      push r8
+      mov rdi, r13
       mov rsi, 0
       call nod_fn_126_6
-      mov r15, rax
-      pop r11
-      mov r15, r14
-      mov r14, r13
+      pop r8
+      add rsp, 8
+      mov r10, rax
+      mov r10, r8
     nod_fn_223_6__pop_done:
-      mov r15, 0
-      mov rax, r15
+      mov rbx, 0
+      mov rax, rbx
     nod_fn_223_6__nod_fn_223_6__epilogue:
-      sub rbp, 32
+      sub rbp, 40
       mov rsp, rbp
       pop r15
       pop r14
       pop r13
       pop r12
+      pop rbx
       pop rbp
       ret
 
@@ -656,26 +704,22 @@ let%expect_test "x86 test push pop program" =
     nod_fn_25_6:
       push rbp
       mov rbp, rsp
-      push r13
-      push r14
-      push r15
+      push r12
       sub rsp, 8
-      mov r14, rsi
-      mov r13, rdi
+      mov r11, rsi
+      mov r8, rdi
     nod_fn_25_6___entry:
-      mov r15, 8
-      mov rax, r15
-      imul r14
-      mov r14, rax
-      mov r15, [r13]
-      add r15, r14
-      mov rax, r15
+      mov rcx, 8
+      mov rax, rcx
+      imul r11
+      mov r12, rax
+      mov r8, [r8]
+      add r8, r12
+      mov rax, r8
     nod_fn_25_6__nod_fn_25_6__epilogue:
-      sub rbp, 24
+      sub rbp, 8
       mov rsp, rbp
-      pop r15
-      pop r14
-      pop r13
+      pop r12
       pop rbp
       ret
 
@@ -683,32 +727,36 @@ let%expect_test "x86 test push pop program" =
     nod_fn_35_6:
       push rbp
       mov rbp, rsp
-      push r13
-      push r14
       push r15
       sub rsp, 8
-      mov r14, rsi
-      mov r13, rdx
-      mov r15, rdi
+      mov r8, rsi
+      mov rcx, rdx
+      mov r10, rdi
     nod_fn_35_6___entry:
-      mov rdi, r15
-      mov rsi, r14
+      sub rsp, 8
+      push rcx
+      mov rdi, r10
+      mov rsi, r8
       call nod_fn_25_6
-      mov r14, rax
-      mov rdi, r15
-      mov rsi, r13
+      pop rcx
+      add rsp, 8
+      mov r8, rax
+      sub rsp, 8
+      push r8
+      mov rdi, r10
+      mov rsi, rcx
       call nod_fn_25_6
+      pop r8
+      add rsp, 8
       mov r15, rax
-      mov rdi, r14
+      mov rdi, r8
       mov rsi, r15
       call nod_fn_8_4
       mov r15, rax
     nod_fn_35_6__nod_fn_35_6__epilogue:
-      sub rbp, 24
+      sub rbp, 8
       mov rsp, rbp
       pop r15
-      pop r14
-      pop r13
       pop rbp
       ret
 
@@ -721,38 +769,39 @@ let%expect_test "x86 test push pop program" =
       push r14
       push r15
       sub rsp, 16
-      mov r9, rsi
-      mov r10, rdi
+      mov r11, rsi
+      mov r13, rdi
     nod_fn_44_6___entry:
-      mov r11, 8
-      mov r12, rbp
-      sub r12, 48
-      mov qword ptr [r12], 0
+      mov rcx, 8
+      mov rax, rbp
+      sub rax, 48
+      mov qword ptr [rax], 0
+      mov r15, r14
     nod_fn_44_6__copy_loop:
-      mov r13, [r12]
-      mov r15, r11
-      sub r15, r13
-      cmp r15, 0
+      mov r12, [rax]
+      mov r8, rcx
+      sub r8, r12
+      cmp r8, 0
       je nod_fn_44_6__intermediate_copy_loop_to_copy_done
     nod_fn_44_6__intermediate_copy_loop_to_copy_body:
       jmp nod_fn_44_6__copy_body
     nod_fn_44_6__intermediate_copy_loop_to_copy_done:
       jmp nod_fn_44_6__copy_done
     nod_fn_44_6__copy_body:
-      mov r15, r10
-      add r15, r13
-      mov r14, r9
-      add r14, r13
-      mov r15, [r15]
-      mov [r14], r15
-      mov r15, r13
+      mov r8, r13
+      add r8, r12
+      mov r9, r11
+      add r9, r12
+      mov r10, [r8]
+      mov [r9], r10
+      mov r15, r12
       add r15, 8
-      mov [r12], r15
-      mov r15, r13
+      mov [rax], r15
+      mov r14, r12
       jmp nod_fn_44_6__copy_loop
     nod_fn_44_6__copy_done:
-      mov r15, 0
-      mov rax, r15
+      mov rcx, 0
+      mov rax, rcx
     nod_fn_44_6__nod_fn_44_6__epilogue:
       sub rbp, 32
       mov rsp, rbp
@@ -768,44 +817,56 @@ let%expect_test "x86 test push pop program" =
       push rbp
       mov rbp, rsp
       push r12
-      push r13
-      push r14
       push r15
       sub rsp, 16
-      mov r13, rsi
-      mov r14, rdx
-      mov r15, rdi
+      mov r15, rsi
+      mov rcx, rdx
+      mov r10, rdi
     nod_fn_66_6___entry:
-      mov rdi, r15
-      mov rsi, r13
+      sub rsp, 8
+      push rcx
+      mov rdi, r10
+      mov rsi, r15
       call nod_fn_25_6
+      pop rcx
+      add rsp, 8
+      mov r11, rax
+      sub rsp, 8
+      push r11
+      mov rdi, r10
+      mov rsi, rcx
+      call nod_fn_25_6
+      pop r11
+      add rsp, 8
+      mov r15, rax
+      mov rcx, rbp
+      sub rcx, 32
+      push rcx
+      push r11
+      mov rdi, r11
+      mov rsi, rcx
+      call nod_fn_44_6
+      pop r11
+      pop rcx
+      mov r10, rax
+      sub rsp, 8
+      push rcx
+      mov rdi, r15
+      mov rsi, r11
+      call nod_fn_44_6
+      pop rcx
+      add rsp, 8
+      mov r10, rax
+      mov rdi, rcx
+      mov rsi, r15
+      call nod_fn_44_6
       mov r12, rax
-      mov rdi, r15
-      mov rsi, r14
-      call nod_fn_25_6
-      mov r13, rax
-      mov r14, rbp
-      sub r14, 48
-      mov rdi, r12
-      mov rsi, r14
-      call nod_fn_44_6
-      mov r15, rax
-      mov rdi, r13
-      mov rsi, r12
-      call nod_fn_44_6
-      mov r15, rax
-      mov rdi, r14
-      mov rsi, r13
-      call nod_fn_44_6
-      mov r15, rax
-      mov r15, 0
-      mov rax, r15
+      mov r10, 0
+      mov rax, r10
     nod_fn_66_6__nod_fn_66_6__epilogue:
-      sub rbp, 32
+      sub rbp, 16
       mov rsp, rbp
       pop r15
-      pop r14
-      pop r13
       pop r12
       pop rbp
       ret
@@ -814,22 +875,22 @@ let%expect_test "x86 test push pop program" =
     nod_fn_78_6:
       push rbp
       mov rbp, rsp
-      push r14
-      push r15
-      mov r14, rdi
+      push r12
+      sub rsp, 8
+      mov r12, rdi
     nod_fn_78_6___entry:
-      mov r15, 1
-      sub r14, r15
-      mov r15, 2
-      mov rax, r14
+      mov r11, 1
+      mov r8, r12
+      sub r8, r11
+      mov rcx, 2
+      mov rax, r8
       cqo
-      idiv r15
-      mov r15, rax
+      idiv rcx
+      mov r12, rax
     nod_fn_78_6__nod_fn_78_6__epilogue:
-      sub rbp, 16
+      sub rbp, 8
       mov rsp, rbp
-      pop r15
-      pop r14
+      pop r12
       pop rbp
       ret
 
@@ -837,21 +898,20 @@ let%expect_test "x86 test push pop program" =
     nod_fn_87_6:
       push rbp
       mov rbp, rsp
-      push r14
-      push r15
-      mov r14, rdi
+      push rbx
+      sub rsp, 8
+      mov rbx, rdi
     nod_fn_87_6___entry:
-      mov r15, 2
-      mov rax, r14
-      imul r15
-      mov r15, rax
-      add r15, 1
-      mov rax, r15
+      mov r11, 2
+      mov rax, rbx
+      imul r11
+      mov rbx, rax
+      add rbx, 1
+      mov rax, rbx
     nod_fn_87_6__nod_fn_87_6__epilogue:
-      sub rbp, 16
+      sub rbp, 8
       mov rsp, rbp
-      pop r15
-      pop r14
+      pop rbx
       pop rbp
       ret
 
@@ -859,20 +919,21 @@ let%expect_test "x86 test push pop program" =
     nod_fn_8_4:
       push rbp
       mov rbp, rsp
-      push r14
-      push r15
-      mov r15, rdi
-      mov r14, rsi
+      push rbx
+      push r12
+      mov r11, rdi
+      mov r12, rsi
     nod_fn_8_4___entry:
-      mov r15, [r15]
-      mov r14, [r14]
-      sub r15, r14
-      mov rax, r15
+      mov rcx, [r11]
+      mov rax, [r12]
+      mov rbx, rcx
+      sub rbx, rax
+      mov rax, rbx
     nod_fn_8_4__nod_fn_8_4__epilogue:
       sub rbp, 16
       mov rsp, rbp
-      pop r15
-      pop r14
+      pop r12
+      pop rbx
       pop rbp
       ret
 
@@ -880,21 +941,20 @@ let%expect_test "x86 test push pop program" =
     nod_fn_95_6:
       push rbp
       mov rbp, rsp
-      push r14
-      push r15
-      mov r14, rdi
+      push rbx
+      sub rsp, 8
+      mov rbx, rdi
     nod_fn_95_6___entry:
-      mov r15, 2
-      mov rax, r14
-      imul r15
-      mov r15, rax
-      add r15, 2
-      mov rax, r15
+      mov r11, 2
+      mov rax, rbx
+      imul r11
+      mov rbx, rax
+      add rbx, 2
+      mov rax, rbx
     nod_fn_95_6__nod_fn_95_6__epilogue:
-      sub rbp, 16
+      sub rbp, 8
       mov rsp, rbp
-      pop r15
-      pop r14
+      pop rbx
       pop rbp
       ret
 
@@ -911,78 +971,101 @@ let%expect_test "x86 test push pop program" =
       mov rdi, 16
       call nod_fn_179_6
       mov r11, rax
-      mov r14, rbp
-      sub r14, 40
-      mov qword ptr [r14], 50
+      mov r9, rbp
+      sub r9, 40
+      mov qword ptr [r9], 50
+      push r9
       push r11
       mov rdi, r11
-      mov rsi, r14
+      mov rsi, r9
       call nod_fn_210_6
-      mov r15, rax
       pop r11
-      mov qword ptr [r14], 30
-      push r11
-      mov rdi, r11
-      mov rsi, r14
-      call nod_fn_210_6
-      mov r15, rax
-      pop r11
-      mov qword ptr [r14], 70
-      push r11
-      mov rdi, r11
-      mov rsi, r14
-      call nod_fn_210_6
-      mov r15, rax
-      pop r11
-      mov qword ptr [r14], 10
-      push r11
-      mov rdi, r11
-      mov rsi, r14
-      call nod_fn_210_6
-      mov r15, rax
-      pop r11
-      mov qword ptr [r14], 40
-      push r11
-      mov rdi, r11
-      mov rsi, r14
-      call nod_fn_210_6
-      mov r15, rax
-      pop r11
-      mov r12, rbp
-      sub r12, 48
-      push r11
-      mov rdi, r11
-      mov rsi, r12
-      call nod_fn_223_6
-      mov r15, rax
-      pop r11
-      mov r13, [r12]
-      push r11
-      mov rdi, r11
-      mov rsi, r12
-      call nod_fn_223_6
-      mov r15, rax
-      pop r11
-      mov r14, [r12]
-      push r11
-      mov rdi, r11
-      mov rsi, r12
-      call nod_fn_223_6
-      mov r15, rax
-      pop r11
-      mov r12, [r12]
-      mov r15, 10000
-      mov rax, r13
-      imul r15
-      mov r13, rax
-      mov r15, 100
-      mov rax, r14
-      imul r15
+      pop r9
       mov r14, rax
-      mov r15, r13
-      add r15, r14
-      add r15, r12
-      mov rax, r15
+      mov qword ptr [r9], 30
+      push r9
+      push r11
+      mov rdi, r11
+      mov rsi, r9
+      call nod_fn_210_6
+      pop r11
+      pop r9
+      mov r13, rax
+      mov qword ptr [r9], 70
+      push r9
+      push r11
+      mov rdi, r11
+      mov rsi, r9
+      call nod_fn_210_6
+      pop r11
+      pop r9
+      mov r14, rax
+      mov qword ptr [r9], 10
+      push r9
+      push r11
+      mov rdi, r11
+      mov rsi, r9
+      call nod_fn_210_6
+      pop r11
+      pop r9
+      mov rcx, rax
+      mov qword ptr [r9], 40
+      sub rsp, 8
+      push r11
+      mov rdi, r11
+      mov rsi, r9
+      call nod_fn_210_6
+      pop r11
+      add rsp, 8
+      mov r12, rax
+      mov r9, rbp
+      sub r9, 48
+      push r9
+      push r11
+      mov rdi, r11
+      mov rsi, r9
+      call nod_fn_223_6
+      pop r11
+      pop r9
+      mov r14, rax
+      mov rcx, [r9]
+      sub rsp, 8
+      push rcx
+      push r9
+      push r11
+      mov rdi, r11
+      mov rsi, r9
+      call nod_fn_223_6
+      pop r11
+      pop r9
+      pop rcx
+      add rsp, 8
+      mov r10, [r9]
+      sub rsp, 8
+      push rcx
+      push r9
+      push r10
+      mov rdi, r11
+      mov rsi, r9
+      call nod_fn_223_6
+      pop r10
+      pop r9
+      pop rcx
+      add rsp, 8
+      mov r14, rax
+      mov r13, [r9]
+      mov rdx, 10000
+      mov rax, rcx
+      imul rdx
+      mov r14, rax
+      mov r15, 100
+      mov rax, r10
+      imul r15
+      mov r9, r14
+      add r9, rax
+      mov r12, r9
+      add r12, r13
+      mov rax, r12
     root__root__epilogue:
       sub rbp, 32
       mov rsp, rbp

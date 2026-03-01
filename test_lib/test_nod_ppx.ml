@@ -10,7 +10,7 @@ let block_of_instrs instrs =
         | Ok raw -> raw
         | Error err -> Nod_error.to_string err |> failwith)
   |> Cfg.process ~fn_state:(Fn_state.create ())
-  |> fun (~root, ~blocks:_, ~in_order) ->
+  |> fun (root, _, in_order) ->
   Nod_vec.iteri in_order ~f:(fun i block -> Block.set_dfs_id block (Some i));
   root
 ;;

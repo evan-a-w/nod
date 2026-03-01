@@ -51,7 +51,7 @@ let is_atom_type lid =
 let rec arg_type_of_core_type ~allow_expr ct =
   match ct.ptyp_desc with
   | Ptyp_tuple l ->
-    Tuple (List.map (fun (_, typ) -> arg_type_of_core_type ~allow_expr typ) l)
+    Tuple (List.map (fun typ -> arg_type_of_core_type ~allow_expr typ) l)
   | Ptyp_constr ({ txt = lid; _ }, args) when is_atom_type lid ->
     (match args with
      | [ arg ] -> arg_type_of_core_type ~allow_expr arg

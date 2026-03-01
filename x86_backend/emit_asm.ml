@@ -6,11 +6,16 @@ module Asm = X86_asm
 
 let sanitize_identifier s =
   let sanitized =
-    String.filter_map s ~f:(fun c ->
-      match c with
-      | 'A' .. 'Z' -> Some (Char.lowercase c)
-      | 'a' .. 'z' | '0' .. '9' | '_' -> Some c
-      | _ -> Some '_')
+    String.fold s ~init:(Buffer.create (String.length s)) ~f:(fun acc c ->
+      let c =
+        match c with
+        | 'A' .. 'Z' -> Char.lowercase c
+        | 'a' .. 'z' | '0' .. '9' | '_' -> c
+        | _ -> '_'
+      in
+      Buffer.add_char acc c;
+      acc)
+    |> Buffer.contents
   in
   let sanitized = if String.is_empty sanitized then "_" else sanitized in
   if Char.is_digit sanitized.[0] then "_" ^ sanitized else sanitized

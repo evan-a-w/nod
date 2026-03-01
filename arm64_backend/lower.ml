@@ -7,11 +7,16 @@ module Asm = Arm64_asm
 
 let sanitize_identifier s =
   let sanitized =
-    String.filter_map s ~f:(fun c ->
-      match c with
-      | 'A' .. 'Z' -> Some (Char.lowercase c)
-      | 'a' .. 'z' | '0' .. '9' | '_' -> Some c
-      | _ -> Some '_')
+    String.fold s ~init:(Buffer.create (String.length s)) ~f:(fun acc c ->
+      let c =
+        match c with
+        | 'A' .. 'Z' -> Char.lowercase c
+        | 'a' .. 'z' | '0' .. '9' | '_' -> c
+        | _ -> '_'
+      in
+      Buffer.add_char acc c;
+      acc)
+    |> Buffer.contents
   in
   let sanitized = if String.is_empty sanitized then "_" else sanitized in
   if Char.is_digit sanitized.[0] then "_" ^ sanitized else sanitized
@@ -95,7 +100,7 @@ let order_blocks root =
          go ())
   in
   go ();
-  ~idx_by_block, ~blocks
+  idx_by_block, blocks
 ;;
 
 let is_next_block ~idx_by_block ~current_idx target_block =
@@ -194,7 +199,7 @@ let lower_to_items ~system (functions : Function.t String.Map.t) =
         loop 0
       in
       let fn_label = ensure_unique fn_label_base in
-      let ~idx_by_block, ~blocks = order_blocks fn.root in
+      let idx_by_block, blocks = order_blocks fn.root in
       let label_by_block = Block.Table.create () in
       Nod_vec.iteri blocks ~f:(fun idx block ->
         let base_label =

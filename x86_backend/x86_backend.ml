@@ -56,7 +56,7 @@ module For_testing = struct
       let liveness_state = Liveness_state.create ~root:fn.root in
       Block.to_list fn.root
       |> List.concat_map ~f:(fun block ->
-        let ~instructions, ~terminal =
+        let instructions, terminal =
           Liveness_state.block_instructions_with_liveness liveness_state ~block
         in
         let block_liveness =
@@ -121,7 +121,7 @@ module For_testing = struct
       let liveness_state = Liveness_state.create ~root:fn.root in
       Block.to_list fn.root
       |> List.iter ~f:(fun block ->
-        let ~instructions, ~terminal =
+        let instructions, terminal =
           Liveness_state.block_instructions_with_liveness liveness_state ~block
         in
         let instructions, _liveness =
@@ -149,7 +149,7 @@ module For_testing = struct
         ~liveness_state
         ~root:fn.root
     in
-    let ~assignments, ~don't_spill = Regalloc.initialize_assignments fn.root in
+    let assignments, don't_spill = Regalloc.initialize_assignments fn.root in
     List.iter [ X86_reg.Class.I64; X86_reg.Class.F64 ] ~f:(fun class_ ->
       Regalloc.run_sat
         ~dump_crap:false
@@ -159,16 +159,14 @@ module For_testing = struct
         ~don't_spill
         ~class_of_var
         ~class_);
-    ~assignments, ~interference_graph
+    assignments, interference_graph
   ;;
 
   let print_assignments (functions : Function.t String.Map.t) =
     Map.iteri functions ~f:(fun ~key:function_name ~data:fn ->
       let fn_state = Fn_state.of_cfg ~root:fn.root in
       let fn = Instruction_selection.run ~fn_state fn in
-      let ~assignments:assignments_table, ~interference_graph =
-        compute_assignments fn
-      in
+      let assignments_table, interference_graph = compute_assignments fn in
       let assignments =
         assignments_table
         |> Hashtbl.to_alist

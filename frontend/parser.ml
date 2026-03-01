@@ -4,8 +4,7 @@ module Parser_comb = Parser_comb.Make (Token)
 open Parser_comb
 
 type unprocessed_cfg =
-  instrs_by_label:(Typed_var.t, string) Ir.t Nod_vec.t Core.String.Map.t
-  * labels:string Nod_vec.t
+  (Typed_var.t, string) Ir.t Nod_vec.t Core.String.Map.t * string Nod_vec.t
 [@@deriving sexp]
 
 type output = (Typed_var.t, unprocessed_cfg) Program.t [@@deriving sexp]
@@ -541,7 +540,7 @@ let function_parser () =
   let%bind (_ : Pos.t) = expect Token.L_brace in
   let%bind instrs_by_label, labels = instructions_parser () in
   let%map (_ : Pos.t) = expect Token.R_brace in
-  Function.create ~name ~args ~root:(~instrs_by_label, ~labels)
+  Function.create ~name ~args ~root:(instrs_by_label, labels)
 ;;
 
 let assume_root () =
@@ -549,7 +548,7 @@ let assume_root () =
   let%map instrs_by_label, labels = instructions_parser () in
   String.Map.of_list_with_key_exn
     ~get_key:Function.name
-    [ Function.create ~name:"root" ~root:(~instrs_by_label, ~labels) ~args:[] ]
+    [ Function.create ~name:"root" ~root:(instrs_by_label, labels) ~args:[] ]
 ;;
 
 let function_parser_with_reset () =

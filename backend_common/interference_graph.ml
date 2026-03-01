@@ -9,7 +9,15 @@ module M (A : Arch.S) = struct
 
     let create a b : t = if a <= b then a, b else b, a
 
-    include functor Comparable.Make
+    module T = struct
+      type nonrec t = t
+
+      let compare = [%compare: t]
+      let t_of_sexp = t_of_sexp
+      let sexp_of_t = sexp_of_t
+    end
+
+    include Comparable.Make (T)
   end
 
   type t =

@@ -3,8 +3,7 @@ open! Core
 open! Import
 
 type raw_block =
-  instrs_by_label:(Typed_var.t, string) Nod_ir.Ir.t Nod_vec.t String.Map.t
-  * labels:string Nod_vec.t
+  (Typed_var.t, string) Nod_ir.Ir.t Nod_vec.t String.Map.t * string Nod_vec.t
 
 type program = raw_block Program.t'
 
@@ -122,7 +121,7 @@ module Pp = struct
     Map.iteri program.functions ~f:(fun ~key:_ ~data:fn ->
       let args_str = List.map fn.args ~f:pp_tv |> String.concat ~sep:", " in
       printf "function %s(%s):\n" fn.name args_str;
-      let ~instrs_by_label, ~labels = fn.root in
+      let instrs_by_label, labels = fn.root in
       let label_list = Nod_vec.to_list labels in
       List.iter label_list ~f:(fun label ->
         printf "  %s:\n" label;

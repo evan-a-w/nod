@@ -28,4 +28,12 @@ module Expert = struct
   let set_active = set_active
 end
 
-include functor Comparable.Make
+module T = struct
+  type nonrec t = t
+
+  let compare = [%compare: t]
+  let t_of_sexp = t_of_sexp
+  let sexp_of_t = sexp_of_t
+end
+
+include Comparable.Make (T)

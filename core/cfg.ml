@@ -8,7 +8,7 @@ open! Import
 
      to an actual cfg, [Ir.t]
 *)
-let process ~fn_state (~instrs_by_label, ~labels) =
+let process ~fn_state (instrs_by_label, labels) =
   let blocks =
     Nod_vec.map labels ~f:(fun label ->
       ( label
@@ -57,7 +57,7 @@ let process ~fn_state (~instrs_by_label, ~labels) =
       match Nod_vec.get_opt labels (i + 1) with
       | None -> add_terminal Ir.unreachable
       | Some block' -> add_terminal (Ir.jump_to block')));
-  ~root:(Map.find_exn blocks (Nod_vec.get labels 0)), ~blocks, ~in_order
+  Map.find_exn blocks (Nod_vec.get labels 0), blocks, in_order
 ;;
 
 let process'
@@ -98,5 +98,5 @@ let process'
       new_block new_label)
     else Nod_vec.push curr_instrs instr);
   let instrs_by_label = !instrs_by_label in
-  process (~instrs_by_label, ~labels)
+  process (instrs_by_label, labels)
 ;;

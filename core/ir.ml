@@ -118,8 +118,18 @@ let iter_blocks_and_args t ~f =
     f ~block:(Block.id_hum block) ~args)
 ;;
 
-include functor Hashable.Make
-include functor Comparable.Make
+module T = struct
+  type nonrec t = t
+
+  let compare = [%compare: t]
+  let hash = [%hash: t]
+  let hash_fold_t = [%hash_fold: t]
+  let t_of_sexp = t_of_sexp
+  let sexp_of_t = sexp_of_t
+end
+
+include Hashable.Make (T)
+include Comparable.Make (T)
 
 module Aggregate = struct
   open Or_error.Let_syntax

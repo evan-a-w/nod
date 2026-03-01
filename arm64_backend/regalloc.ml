@@ -57,7 +57,7 @@ let initialize_assignments root =
         update_assignment ~assignments ~var ~to_:(Reg forced)
       | Raw.Allocated (var, None) -> Hash_set.add don't_spill var
       | _ -> ()));
-  ~assignments, ~don't_spill
+  assignments, don't_spill
 ;;
 
 let run_sat
@@ -412,7 +412,7 @@ let run ?(dump_crap = false) ~fn_state (fn : Function.t) =
       ~root:fn.root
   in
   if dump_crap then Interference_graph.print interference_graph;
-  let ~assignments, ~don't_spill = initialize_assignments fn.root in
+  let assignments, don't_spill = initialize_assignments fn.root in
   List.iter Reg.Class.all ~f:(fun class_ ->
     run_sat
       ~dump_crap

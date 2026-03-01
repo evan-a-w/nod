@@ -73,31 +73,32 @@ let%expect_test "trivi" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 21)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 22)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 21)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 22))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 23))
             (ir (X86 (Tag_def NOOP (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 29))
+           ((id (Instr_id 28))
             (ir (X86 (JMP ((block ((id_hum a) (args ()))) (args ())))))))))
         (a (args ())
          (instrs
           (((id (Instr_id 18))
-            (ir (X86 (MOV (Reg ((reg R14) (class_ I64))) (Imm 10)))))
+            (ir (X86 (MOV (Reg ((reg RDX) (class_ I64))) (Imm 10)))))
            ((id (Instr_id 0))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 20)))))
+            (ir (X86 (MOV (Reg ((reg RBX) (class_ I64))) (Imm 20)))))
            ((id (Instr_id 5))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 6))
             (ir
              (X86
-              (SUB (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (SUB (Reg ((reg R11) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 2))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 30))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 29))
             (ir
              (X86_terminal
               ((JMP
@@ -111,17 +112,16 @@ let%expect_test "trivi" =
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 24))
-            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 16)))))
+            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 25))
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 26)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 27)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 28)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 31)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
+           ((id (Instr_id 26)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
+           ((id (Instr_id 27)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
+           ((id (Instr_id 30)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args ()) (name root) (prologue ()) (epilogue ())
-      (bytes_for_clobber_saves 16) (bytes_for_padding 0) (bytes_for_spills 0)
+      (bytes_for_clobber_saves 8) (bytes_for_padding 8) (bytes_for_spills 0)
       (bytes_statically_alloca'd 0)))
     |}]
 ;;
@@ -189,8 +189,8 @@ let%expect_test "a" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 67)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 68)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 67)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 68)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 69))
             (ir (X86 (Tag_def NOOP (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 75))
@@ -198,17 +198,17 @@ let%expect_test "a" =
         (a (args ())
          (instrs
           (((id (Instr_id 55))
-            (ir (X86 (MOV (Reg ((reg R14) (class_ I64))) (Imm 10)))))
+            (ir (X86 (MOV (Reg ((reg RDX) (class_ I64))) (Imm 10)))))
            ((id (Instr_id 3))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 20)))))
+            (ir (X86 (MOV (Reg ((reg RBX) (class_ I64))) (Imm 20)))))
            ((id (Instr_id 13))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 17))
             (ir
              (X86
-              (SUB (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (SUB (Reg ((reg R11) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 76))
             (ir
              (X86_terminal
@@ -224,9 +224,9 @@ let%expect_test "a" =
           (((id (Instr_id 57))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 5))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 5)))))
+            (ir (X86 (ADD (Reg ((reg R12) (class_ I64))) (Imm 5)))))
            ((id (Instr_id 78))
             (ir
              (X86_terminal
@@ -239,7 +239,7 @@ let%expect_test "a" =
           (((id (Instr_id 58))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 79))
             (ir
              (X86
@@ -251,7 +251,7 @@ let%expect_test "a" =
           (((id (Instr_id 59))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 80))
             (ir
              (X86_terminal
@@ -271,8 +271,8 @@ let%expect_test "a" =
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 72)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 73)) (ir (X86 (POP ((reg R14) (class_ I64))))))
+           ((id (Instr_id 72)) (ir (X86 (POP ((reg R12) (class_ I64))))))
+           ((id (Instr_id 73)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
            ((id (Instr_id 74)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
            ((id (Instr_id 81)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))
         (intermediate_b_to_end (args ())
@@ -280,7 +280,7 @@ let%expect_test "a" =
           (((id (Instr_id 61))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 82))
             (ir
              (X86
@@ -294,7 +294,7 @@ let%expect_test "a" =
         (c (args ())
          (instrs
           (((id (Instr_id 63))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 0)))))
+            (ir (X86 (MOV (Reg ((reg RBX) (class_ I64))) (Imm 0)))))
            ((id (Instr_id 84))
             (ir
              (X86_terminal
@@ -307,7 +307,7 @@ let%expect_test "a" =
           (((id (Instr_id 64))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 85))
             (ir
              (X86
@@ -319,7 +319,7 @@ let%expect_test "a" =
           (((id (Instr_id 65))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 86))
             (ir
              (X86
@@ -402,7 +402,7 @@ let%expect_test "e2" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 74)) (ir (X86 (PUSH (Reg ((reg R13) (class_ I64)))))))
+           ((id (Instr_id 74)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 75)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 76)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
            ((id (Instr_id 77))
@@ -414,55 +414,55 @@ let%expect_test "e2" =
         (start (args ())
          (instrs
           (((id (Instr_id 62))
-            (ir (X86 (MOV (Reg ((reg R14) (class_ I64))) (Imm 7)))))
+            (ir (X86 (MOV (Reg ((reg RDX) (class_ I64))) (Imm 7)))))
            ((id (Instr_id 5))
-            (ir (X86 (MOV (Reg ((reg R13) (class_ I64))) (Imm 2)))))
+            (ir (X86 (MOV (Reg ((reg R12) (class_ I64))) (Imm 2)))))
            ((id (Instr_id 4))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 3)))))
+            (ir (X86 (MOV (Reg ((reg R11) (class_ I64))) (Imm 3)))))
            ((id (Instr_id 3))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 15))
             (ir
              (X86
               (Tag_def
                (Tag_def
-                (Tag_use (IMUL (Reg ((reg R15) (class_ I64))))
+                (Tag_use (IMUL (Reg ((reg R11) (class_ I64))))
                  (Reg ((reg RAX) (class_ I64))))
                 (Reg ((reg RAX) (class_ I64))))
                (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 19))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 2))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 20))
             (ir
              (X86
               (Tag_def
                (Tag_def
-                (Tag_use (IDIV (Reg ((reg R13) (class_ I64))))
+                (Tag_use (IDIV (Reg ((reg R12) (class_ I64))))
                  (Reg ((reg RAX) (class_ I64))))
                 (Reg ((reg RAX) (class_ I64))))
                (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 21))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg R8) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 22))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 23))
-            (ir (X86 (SUB (Reg ((reg R15) (class_ I64))) (Imm 2)))))
+            (ir (X86 (SUB (Reg ((reg RAX) (class_ I64))) (Imm 2)))))
            ((id (Instr_id 86))
             (ir
              (X86_terminal
-              ((CMP (Reg ((reg R15) (class_ I64))) (Imm 0))
+              ((CMP (Reg ((reg RAX) (class_ I64))) (Imm 0))
                (JNE
                 ((block ((id_hum intermediate_start_to_ifTrue) (args ())))
                  (args ()))
@@ -475,7 +475,7 @@ let%expect_test "e2" =
         (ifTrue (args ())
          (instrs
           (((id (Instr_id 64))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 999)))))
+            (ir (X86 (MOV (Reg ((reg R10) (class_ I64))) (Imm 999)))))
            ((id (Instr_id 88))
             (ir
              (X86_terminal
@@ -490,7 +490,7 @@ let%expect_test "e2" =
           (((id (Instr_id 65))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
            ((id (Instr_id 89))
             (ir
              (X86
@@ -524,7 +524,7 @@ let%expect_test "e2" =
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 81)) (ir (X86 (POP ((reg R15) (class_ I64))))))
            ((id (Instr_id 82)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 83)) (ir (X86 (POP ((reg R13) (class_ I64))))))
+           ((id (Instr_id 83)) (ir (X86 (POP ((reg R12) (class_ I64))))))
            ((id (Instr_id 84)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
            ((id (Instr_id 91)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))
         (intermediate_ifTrue_to_end (args ())
@@ -532,7 +532,7 @@ let%expect_test "e2" =
           (((id (Instr_id 68))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
            ((id (Instr_id 92))
             (ir
              (X86
@@ -548,9 +548,9 @@ let%expect_test "e2" =
           (((id (Instr_id 70))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
            ((id (Instr_id 16))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 10)))))
+            (ir (X86 (ADD (Reg ((reg RAX) (class_ I64))) (Imm 10)))))
            ((id (Instr_id 94))
             (ir
              (X86_terminal
@@ -565,7 +565,7 @@ let%expect_test "e2" =
           (((id (Instr_id 71))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 95))
             (ir
              (X86
@@ -577,7 +577,7 @@ let%expect_test "e2" =
           (((id (Instr_id 72))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 96))
             (ir
              (X86
@@ -621,46 +621,47 @@ let%expect_test "c2" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 24)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 25)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 24)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 25))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 26))
             (ir (X86 (Tag_def NOOP (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 32))
+           ((id (Instr_id 31))
             (ir (X86 (JMP ((block ((id_hum entry) (args ()))) (args ())))))))))
         (entry (args ())
          (instrs
           (((id (Instr_id 21))
-            (ir (X86 (MOV (Reg ((reg R14) (class_ I64))) (Imm 100)))))
+            (ir (X86 (MOV (Reg ((reg RDX) (class_ I64))) (Imm 100)))))
            ((id (Instr_id 1))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 6)))))
+            (ir (X86 (MOV (Reg ((reg RBX) (class_ I64))) (Imm 6)))))
            ((id (Instr_id 0))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 6))
             (ir
              (X86
               (Tag_def
                (Tag_def
-                (Tag_use (MOD (Reg ((reg R15) (class_ I64))))
+                (Tag_use (MOD (Reg ((reg RBX) (class_ I64))))
                  (Reg ((reg RAX) (class_ I64))))
                 (Reg ((reg RDX) (class_ I64))))
                (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 7))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 3))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 8))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 1)))))
+            (ir (X86 (ADD (Reg ((reg RBX) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 9))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 33))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 32))
             (ir
              (X86_terminal
               ((JMP
@@ -674,17 +675,16 @@ let%expect_test "c2" =
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 27))
-            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 16)))))
+            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 28))
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 29)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 30)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 31)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 34)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
+           ((id (Instr_id 29)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
+           ((id (Instr_id 30)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
+           ((id (Instr_id 33)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args ()) (name root) (prologue ()) (epilogue ())
-      (bytes_for_clobber_saves 16) (bytes_for_padding 0) (bytes_for_spills 0)
+      (bytes_for_clobber_saves 8) (bytes_for_padding 8) (bytes_for_spills 0)
       (bytes_statically_alloca'd 0)))
     |}]
 ;;
@@ -720,37 +720,36 @@ ret %dyn
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 21)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 22)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 21)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 22))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 24)))))
            ((id (Instr_id 23))
-            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 16)))))
-           ((id (Instr_id 24))
             (ir (X86 (Tag_def NOOP (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 30))
+           ((id (Instr_id 28))
             (ir (X86 (JMP ((block ((id_hum %root) (args ()))) (args ())))))))))
         (%root (args ())
          (instrs
           (((id (Instr_id 18))
-            (ir (X86 (MOV (Reg ((reg R14) (class_ I64))) (Imm 24)))))
+            (ir (X86 (MOV (Reg ((reg RDX) (class_ I64))) (Imm 24)))))
            ((id (Instr_id 0))
             (ir
              (X86_terminal
-              ((MOV (Reg ((reg R15) (class_ I64)))
+              ((MOV (Reg ((reg RBX) (class_ I64)))
                 (Reg ((reg RBP) (class_ I64))))
-               (SUB (Reg ((reg R15) (class_ I64))) (Imm 32))))))
+               (SUB (Reg ((reg RBX) (class_ I64))) (Imm 32))))))
            ((id (Instr_id 5))
             (ir
              (X86
-              (SUB (Reg ((reg RSP) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (SUB (Reg ((reg RSP) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 6))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
            ((id (Instr_id 2))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 31))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 29))
             (ir
              (X86_terminal
               ((JMP
@@ -763,18 +762,17 @@ ret %dyn
             (ir
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+           ((id (Instr_id 24))
+            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 25))
-            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 16)))))
-           ((id (Instr_id 26))
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 27)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 28)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 29)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 32)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
+           ((id (Instr_id 26)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
+           ((id (Instr_id 27)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
+           ((id (Instr_id 30)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args ()) (name root) (prologue ()) (epilogue ())
-      (bytes_for_clobber_saves 16) (bytes_for_padding 0) (bytes_for_spills 0)
+      (bytes_for_clobber_saves 8) (bytes_for_padding 8) (bytes_for_spills 0)
       (bytes_statically_alloca'd 16)))
     |}]
 ;;
@@ -991,23 +989,26 @@ let%expect_test "f" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 195)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
-           ((id (Instr_id 196)) (ir (X86 (PUSH (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 197)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 198)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 199))
+           ((id (Instr_id 195)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 196)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
+           ((id (Instr_id 197)) (ir (X86 (PUSH (Reg ((reg R13) (class_ I64)))))))
+           ((id (Instr_id 198)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 199)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 200))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
+           ((id (Instr_id 201))
             (ir (X86 (Tag_def NOOP (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 207))
+           ((id (Instr_id 210))
             (ir (X86 (JMP ((block ((id_hum start) (args ()))) (args ())))))))))
         (start (args ())
          (instrs
           (((id (Instr_id 167))
-            (ir (X86 (MOV (Reg ((reg R8) (class_ I64))) (Imm 7)))))
+            (ir (X86 (MOV (Reg ((reg RBX) (class_ I64))) (Imm 7)))))
            ((id (Instr_id 9))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 0)))))
+            (ir (X86 (MOV (Reg ((reg R12) (class_ I64))) (Imm 0)))))
            ((id (Instr_id 48))
-            (ir (X86 (MOV (Reg ((reg R9) (class_ I64))) (Imm 0)))))
-           ((id (Instr_id 208))
+            (ir (X86 (MOV (Reg ((reg R11) (class_ I64))) (Imm 0)))))
+           ((id (Instr_id 211))
             (ir
              (X86_terminal
               ((CMP (Imm 1) (Imm 0))
@@ -1021,16 +1022,16 @@ let%expect_test "f" =
           (((id (Instr_id 168))
             (ir
              (X86
-              (MOV (Reg ((reg R10) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 108))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 109))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 209))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 212))
             (ir
              (X86
               (JMP
@@ -1048,15 +1049,15 @@ let%expect_test "f" =
           (((id (Instr_id 169))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
+              (MOV (Reg ((reg R8) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
            ((id (Instr_id 11))
             (ir
              (X86
-              (SUB (Reg ((reg R15) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
-           ((id (Instr_id 210))
+              (SUB (Reg ((reg R8) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 213))
             (ir
              (X86_terminal
-              ((CMP (Reg ((reg R15) (class_ I64))) (Imm 0))
+              ((CMP (Reg ((reg R8) (class_ I64))) (Imm 0))
                (JNE
                 ((block
                   ((id_hum intermediate_outerCheck_to_outerBody) (args ())))
@@ -1065,15 +1066,15 @@ let%expect_test "f" =
                   (args ())))))))))))
         (intermediate_outerCheck_to_outerBody (args ())
          (instrs
-          (((id (Instr_id 211))
+          (((id (Instr_id 214))
             (ir (X86 (JMP ((block ((id_hum outerBody) (args ()))) (args ())))))))))
         (outerBody (args ())
          (instrs
           (((id (Instr_id 171))
-            (ir (X86 (MOV (Reg ((reg R11) (class_ I64))) (Imm 0)))))
+            (ir (X86 (MOV (Reg ((reg R10) (class_ I64))) (Imm 0)))))
            ((id (Instr_id 50))
-            (ir (X86 (MOV (Reg ((reg R12) (class_ I64))) (Imm 0)))))
-           ((id (Instr_id 212))
+            (ir (X86 (MOV (Reg ((reg R8) (class_ I64))) (Imm 0)))))
+           ((id (Instr_id 215))
             (ir
              (X86_terminal
               ((CMP (Imm 1) (Imm 0))
@@ -1088,12 +1089,12 @@ let%expect_test "f" =
           (((id (Instr_id 172))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
            ((id (Instr_id 111))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
-           ((id (Instr_id 213))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
+           ((id (Instr_id 216))
             (ir
              (X86
               (JMP
@@ -1108,10 +1109,10 @@ let%expect_test "f" =
           (((id (Instr_id 173))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 1))
             (ir (X86 (SUB (Reg ((reg R15) (class_ I64))) (Imm 3)))))
-           ((id (Instr_id 214))
+           ((id (Instr_id 217))
             (ir
              (X86_terminal
               ((CMP (Reg ((reg R15) (class_ I64))) (Imm 0))
@@ -1124,23 +1125,23 @@ let%expect_test "f" =
                   (args ())))))))))))
         (intermediate_innerCheck_to_innerBody (args ())
          (instrs
-          (((id (Instr_id 215))
+          (((id (Instr_id 218))
             (ir (X86 (JMP ((block ((id_hum innerBody) (args ()))) (args ())))))))))
         (innerBody (args ())
          (instrs
           (((id (Instr_id 175))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 53))
-            (ir (X86 (AND (Reg ((reg R15) (class_ I64))) (Imm 1)))))
+            (ir (X86 (AND (Reg ((reg RCX) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 16))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 64))
             (ir (X86 (SUB (Reg ((reg R15) (class_ I64))) (Imm 0)))))
-           ((id (Instr_id 216))
+           ((id (Instr_id 219))
             (ir
              (X86_terminal
               ((CMP (Reg ((reg R15) (class_ I64))) (Imm 0))
@@ -1151,42 +1152,42 @@ let%expect_test "f" =
                   (args ())))))))))))
         (intermediate_innerBody_to_doWork (args ())
          (instrs
-          (((id (Instr_id 217))
+          (((id (Instr_id 220))
             (ir (X86 (JMP ((block ((id_hum doWork) (args ()))) (args ())))))))))
         (doWork (args ())
          (instrs
           (((id (Instr_id 177))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
            ((id (Instr_id 19))
             (ir
              (X86
               (Tag_def
                (Tag_def
-                (Tag_use (IMUL (Reg ((reg R14) (class_ I64))))
+                (Tag_use (IMUL (Reg ((reg R12) (class_ I64))))
                  (Reg ((reg RAX) (class_ I64))))
                 (Reg ((reg RAX) (class_ I64))))
                (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 54))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 3))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 67))
             (ir
              (X86
-              (ADD (Reg ((reg R13) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (ADD (Reg ((reg R14) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 68))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R9) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 69))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 1)))))
-           ((id (Instr_id 218))
+            (ir (X86 (ADD (Reg ((reg R9) (class_ I64))) (Imm 1)))))
+           ((id (Instr_id 221))
             (ir
              (X86_terminal
               ((CMP (Imm 1) (Imm 0))
@@ -1200,12 +1201,12 @@ let%expect_test "f" =
           (((id (Instr_id 178))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
            ((id (Instr_id 113))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 219))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 222))
             (ir
              (X86
               (JMP
@@ -1219,12 +1220,12 @@ let%expect_test "f" =
           (((id (Instr_id 179))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
            ((id (Instr_id 115))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 220))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 223))
             (ir
              (X86
               (JMP
@@ -1239,12 +1240,12 @@ let%expect_test "f" =
           (((id (Instr_id 180))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
+              (MOV (Reg ((reg R9) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 21))
             (ir
              (X86
-              (ADD (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 221))
+              (ADD (Reg ((reg R9) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 224))
             (ir
              (X86_terminal
               ((CMP (Imm 1) (Imm 0))
@@ -1258,8 +1259,8 @@ let%expect_test "f" =
           (((id (Instr_id 181))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 222))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
+           ((id (Instr_id 225))
             (ir
              (X86
               (JMP
@@ -1270,22 +1271,22 @@ let%expect_test "f" =
           (((id (Instr_id 182))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
            ((id (Instr_id 23))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 1)))))
+            (ir (X86 (ADD (Reg ((reg R12) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 74))
             (ir
              (X86
-              (MOV (Reg ((reg R10) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 118))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
            ((id (Instr_id 119))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
-           ((id (Instr_id 223))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
+           ((id (Instr_id 226))
             (ir
              (X86_terminal
               ((JMP
@@ -1300,16 +1301,16 @@ let%expect_test "f" =
           (((id (Instr_id 183))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R10) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 121))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
            ((id (Instr_id 122))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 224))
+              (MOV (Reg ((reg RDX) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
+           ((id (Instr_id 227))
             (ir
              (X86
               (JMP
@@ -1327,8 +1328,8 @@ let%expect_test "f" =
           (((id (Instr_id 184))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 225))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
+           ((id (Instr_id 228))
             (ir
              (X86_terminal
               ((JMP
@@ -1341,32 +1342,33 @@ let%expect_test "f" =
             (ir
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
-           ((id (Instr_id 200))
-            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 32)))))
-           ((id (Instr_id 201))
+           ((id (Instr_id 202))
+            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 40)))))
+           ((id (Instr_id 203))
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 202)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 203)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 204)) (ir (X86 (POP ((reg R13) (class_ I64))))))
-           ((id (Instr_id 205)) (ir (X86 (POP ((reg R12) (class_ I64))))))
-           ((id (Instr_id 206)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 226))
+           ((id (Instr_id 204)) (ir (X86 (POP ((reg R15) (class_ I64))))))
+           ((id (Instr_id 205)) (ir (X86 (POP ((reg R14) (class_ I64))))))
+           ((id (Instr_id 206)) (ir (X86 (POP ((reg R13) (class_ I64))))))
+           ((id (Instr_id 207)) (ir (X86 (POP ((reg R12) (class_ I64))))))
+           ((id (Instr_id 208)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
+           ((id (Instr_id 209)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
+           ((id (Instr_id 229))
             (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))
         (intermediate_innerBody_to_skipEven (args ())
          (instrs
-          (((id (Instr_id 227))
+          (((id (Instr_id 230))
             (ir (X86 (JMP ((block ((id_hum skipEven) (args ()))) (args ())))))))))
         (skipEven (args ())
          (instrs
           (((id (Instr_id 187))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 57))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 1)))))
-           ((id (Instr_id 228))
+            (ir (X86 (ADD (Reg ((reg R12) (class_ I64))) (Imm 1)))))
+           ((id (Instr_id 231))
             (ir
              (X86_terminal
               ((CMP (Imm 1) (Imm 0))
@@ -1380,12 +1382,12 @@ let%expect_test "f" =
           (((id (Instr_id 188))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 125))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 229))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 232))
             (ir
              (X86
               (JMP
@@ -1399,12 +1401,12 @@ let%expect_test "f" =
           (((id (Instr_id 189))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 127))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 230))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 233))
             (ir
              (X86
               (JMP
@@ -1418,12 +1420,12 @@ let%expect_test "f" =
           (((id (Instr_id 190))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 129))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 231))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 234))
             (ir
              (X86
               (JMP
@@ -1437,8 +1439,8 @@ let%expect_test "f" =
           (((id (Instr_id 191))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
-           ((id (Instr_id 232))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 235))
             (ir
              (X86
               (JMP
@@ -1449,16 +1451,16 @@ let%expect_test "f" =
           (((id (Instr_id 192))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R10) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 132))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 133))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
-           ((id (Instr_id 233))
+              (MOV (Reg ((reg RDX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 236))
             (ir
              (X86
               (JMP
@@ -1473,16 +1475,16 @@ let%expect_test "f" =
           (((id (Instr_id 193))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R10) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 135))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 136))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R9) (class_ I64)))))))
-           ((id (Instr_id 234))
+              (MOV (Reg ((reg RDX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 237))
             (ir
              (X86
               (JMP
@@ -1493,7 +1495,7 @@ let%expect_test "f" =
                     ((name partial%4) (type_ I64))))))
                 (args ())))))))))))
       (args ()) (name root) (prologue ()) (epilogue ())
-      (bytes_for_clobber_saves 32) (bytes_for_padding 0) (bytes_for_spills 0)
+      (bytes_for_clobber_saves 40) (bytes_for_padding 8) (bytes_for_spills 0)
       (bytes_statically_alloca'd 0)))
     |}]
 ;;
@@ -1560,7 +1562,7 @@ let%expect_test "fib_rec" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 61)) (ir (X86 (PUSH (Reg ((reg R13) (class_ I64)))))))
+           ((id (Instr_id 61)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 71)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 72)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
            ((id (Instr_id 73))
@@ -1574,8 +1576,8 @@ let%expect_test "fib_rec" =
            ((id (Instr_id 76))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
-           ((id (Instr_id 16))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
+           ((id (Instr_id 87))
             (ir
              (X86
               (JMP
@@ -1583,10 +1585,10 @@ let%expect_test "fib_rec" =
                 (args ())))))))))
         (%root (args (((name arg) (type_ I64))))
          (instrs
-          (((id (Instr_id 5))
+          (((id (Instr_id 88))
             (ir
              (X86_terminal
-              ((CMP (Reg ((reg R14) (class_ I64))) (Imm 0))
+              ((CMP (Reg ((reg R12) (class_ I64))) (Imm 0))
                (JNE
                 ((block ((id_hum intermediate_%root_to_check1_) (args ())))
                  (args ()))
@@ -1594,20 +1596,20 @@ let%expect_test "fib_rec" =
                   (args ())))))))))))
         (intermediate_%root_to_check1_ (args ())
          (instrs
-          (((id (Instr_id 2))
+          (((id (Instr_id 89))
             (ir (X86 (JMP ((block ((id_hum check1_) (args ()))) (args ())))))))))
         (check1_ (args ())
          (instrs
           (((id (Instr_id 64))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 13))
-            (ir (X86 (SUB (Reg ((reg R15) (class_ I64))) (Imm 1)))))
-           ((id (Instr_id 66))
+            (ir (X86 (SUB (Reg ((reg R11) (class_ I64))) (Imm 1)))))
+           ((id (Instr_id 90))
             (ir
              (X86_terminal
-              ((CMP (Reg ((reg R15) (class_ I64))) (Imm 0))
+              ((CMP (Reg ((reg R11) (class_ I64))) (Imm 0))
                (JNE
                 ((block ((id_hum intermediate_check1__to_rec) (args ())))
                  (args ()))
@@ -1615,55 +1617,67 @@ let%expect_test "fib_rec" =
                   (args ())))))))))))
         (intermediate_check1__to_rec (args ())
          (instrs
-          (((id (Instr_id 83))
+          (((id (Instr_id 91))
             (ir (X86 (JMP ((block ((id_hum rec) (args ()))) (args ())))))))))
         (rec (args ())
          (instrs
-          (((id (Instr_id 4))
+          (((id (Instr_id 86))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
+           ((id (Instr_id 85)) (ir (X86 (PUSH (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 84))
             (ir
              (X86
-              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 20))
+              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 83))
             (ir
              (X86
               (CALL (callee (Direct fib)) (results (((reg RAX) (class_ I64))))
-               (args ((Reg ((reg R15) (class_ I64)))))))))
-           ((id (Instr_id 21))
+               (args ())))))
+           ((id (Instr_id 66)) (ir (X86 (POP ((reg R11) (class_ I64))))))
+           ((id (Instr_id 2))
+            (ir (X86 (ADD (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
+           ((id (Instr_id 5))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg R10) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+           ((id (Instr_id 16))
+            (ir
+             (X86
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 4))
+            (ir (X86 (SUB (Reg ((reg R14) (class_ I64))) (Imm 1)))))
+           ((id (Instr_id 20))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
+           ((id (Instr_id 21)) (ir (X86 (PUSH (Reg ((reg R10) (class_ I64)))))))
            ((id (Instr_id 22))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 23))
-            (ir (X86 (SUB (Reg ((reg R15) (class_ I64))) (Imm 1)))))
-           ((id (Instr_id 24))
-            (ir
-             (X86
-              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 25))
             (ir
              (X86
               (CALL (callee (Direct fib)) (results (((reg RAX) (class_ I64))))
-               (args ((Reg ((reg R15) (class_ I64)))))))))
+               (args ())))))
+           ((id (Instr_id 24)) (ir (X86 (POP ((reg R10) (class_ I64))))))
+           ((id (Instr_id 25))
+            (ir (X86 (ADD (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 26))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg R8) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 27))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
            ((id (Instr_id 28))
             (ir
              (X86
-              (ADD (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (ADD (Reg ((reg R11) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
            ((id (Instr_id 29))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 84))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 92))
             (ir
              (X86_terminal
               ((JMP
@@ -1684,16 +1698,16 @@ let%expect_test "fib_rec" =
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 79)) (ir (X86 (POP ((reg R15) (class_ I64))))))
            ((id (Instr_id 80)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 81)) (ir (X86 (POP ((reg R13) (class_ I64))))))
+           ((id (Instr_id 81)) (ir (X86 (POP ((reg R12) (class_ I64))))))
            ((id (Instr_id 82)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 85)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))
+           ((id (Instr_id 93)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))
         (intermediate_check1__to_ret_1 (args ())
          (instrs
           (((id (Instr_id 68))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 86))
+              (MOV (Reg ((reg R10) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 94))
             (ir
              (X86
               (JMP
@@ -1707,7 +1721,7 @@ let%expect_test "fib_rec" =
             (ir
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 87))
+           ((id (Instr_id 95))
             (ir
              (X86_terminal
               ((JMP
@@ -1719,8 +1733,8 @@ let%expect_test "fib_rec" =
           (((id (Instr_id 70))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 88))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R10) (class_ I64)))))))
+           ((id (Instr_id 96))
             (ir
              (X86
               (JMP
@@ -1829,15 +1843,16 @@ let%expect_test "call_chains" =
       (bytes_for_padding 0) (bytes_for_spills 0) (bytes_statically_alloca'd 0)))
     (((call_conv Default)
       (root
-       ((first__prologue (args (((name x2) (type_ I64))))
+       ((first__prologue (args (((name x1) (type_ I64))))
          (instrs
           (((id (Instr_id 14)) (ir (X86 (PUSH (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 13))
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 23)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 26)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 23)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 26))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 27))
             (ir
              (X86
@@ -1847,7 +1862,7 @@ let%expect_test "call_chains" =
            ((id (Instr_id 29))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
            ((id (Instr_id 4))
             (ir
              (X86
@@ -1859,31 +1874,30 @@ let%expect_test "call_chains" =
           (((id (Instr_id 5))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 1))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 1)))))
+            (ir (X86 (ADD (Reg ((reg R11) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 6))
             (ir
              (X86
-              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 7))
             (ir
              (X86
-              (MOV (Reg ((reg RSI) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RSI) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 8))
             (ir
              (X86
               (CALL (callee (Direct fourth)) (results (((reg RAX) (class_ I64))))
-               (args
-                ((Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))))
+               (args ())))))
            ((id (Instr_id 9))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 10))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 24))
             (ir
              (X86_terminal
@@ -1898,17 +1912,16 @@ let%expect_test "call_chains" =
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 30))
-            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 16)))))
+            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 31))
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 32)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 33)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 34)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 35)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
+           ((id (Instr_id 32)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
+           ((id (Instr_id 33)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
+           ((id (Instr_id 34)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args (((name x) (type_ I64)))) (name first) (prologue ()) (epilogue ())
-      (bytes_for_clobber_saves 16) (bytes_for_padding 0) (bytes_for_spills 0)
+      (bytes_for_clobber_saves 8) (bytes_for_padding 8) (bytes_for_spills 0)
       (bytes_statically_alloca'd 0))
      ((call_conv Default)
       (root
@@ -1920,8 +1933,9 @@ let%expect_test "call_chains" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 8)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 7)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 8)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
+           ((id (Instr_id 7))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 19))
             (ir
              (X86
@@ -1935,12 +1949,12 @@ let%expect_test "call_chains" =
            ((id (Instr_id 24))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
            ((id (Instr_id 25))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RSI) (class_ I64)))))))
-           ((id (Instr_id 31))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg RSI) (class_ I64)))))))
+           ((id (Instr_id 30))
             (ir
              (X86
               (JMP
@@ -1953,16 +1967,16 @@ let%expect_test "call_chains" =
           (((id (Instr_id 20))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 4))
             (ir
              (X86
-              (ADD (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (ADD (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 0))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 32))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
+           ((id (Instr_id 31))
             (ir
              (X86_terminal
               ((JMP
@@ -1977,18 +1991,17 @@ let%expect_test "call_chains" =
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 26))
-            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 16)))))
+            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 27))
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 28)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 29)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 30)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 33)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
+           ((id (Instr_id 28)) (ir (X86 (POP ((reg R12) (class_ I64))))))
+           ((id (Instr_id 29)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
+           ((id (Instr_id 32)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args (((name p) (type_ I64)) ((name q) (type_ I64)))) (name fourth)
-      (prologue ()) (epilogue ()) (bytes_for_clobber_saves 16)
-      (bytes_for_padding 0) (bytes_for_spills 0) (bytes_statically_alloca'd 0))
+      (prologue ()) (epilogue ()) (bytes_for_clobber_saves 8)
+      (bytes_for_padding 8) (bytes_for_spills 0) (bytes_statically_alloca'd 0))
      ((call_conv Default)
       (root
        ((helper__prologue (args (((name h0) (type_ I64))))
@@ -1998,7 +2011,7 @@ let%expect_test "call_chains" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 17)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 17)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 20))
             (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 21))
@@ -2010,7 +2023,7 @@ let%expect_test "call_chains" =
            ((id (Instr_id 23))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
            ((id (Instr_id 28))
             (ir
              (X86
@@ -2022,13 +2035,13 @@ let%expect_test "call_chains" =
           (((id (Instr_id 18))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 4))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 3)))))
+            (ir (X86 (ADD (Reg ((reg R11) (class_ I64))) (Imm 3)))))
            ((id (Instr_id 0))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 29))
             (ir
              (X86_terminal
@@ -2049,7 +2062,7 @@ let%expect_test "call_chains" =
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 26)) (ir (X86 (POP ((reg R15) (class_ I64))))))
+           ((id (Instr_id 26)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
            ((id (Instr_id 27)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
            ((id (Instr_id 30)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args (((name h) (type_ I64)))) (name helper) (prologue ()) (epilogue ())
@@ -2057,14 +2070,14 @@ let%expect_test "call_chains" =
       (bytes_statically_alloca'd 0))
      ((call_conv Default)
       (root
-       ((root__prologue (args (((name init1) (type_ I64))))
+       ((root__prologue (args (((name init0) (type_ I64))))
          (instrs
           (((id (Instr_id 22)) (ir (X86 (PUSH (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 21))
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 31)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 31)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 34)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
            ((id (Instr_id 35))
             (ir
@@ -2075,8 +2088,8 @@ let%expect_test "call_chains" =
            ((id (Instr_id 37))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
-           ((id (Instr_id 7))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
+           ((id (Instr_id 0))
             (ir
              (X86
               (JMP
@@ -2084,28 +2097,34 @@ let%expect_test "call_chains" =
                 (args ())))))))))
         (%root (args (((name init) (type_ I64))))
          (instrs
-          (((id (Instr_id 8))
+          (((id (Instr_id 5))
             (ir
              (X86
-              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 9))
+              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
+           ((id (Instr_id 6))
             (ir
              (X86
               (CALL (callee (Direct first)) (results (((reg RAX) (class_ I64))))
-               (args ((Reg ((reg R15) (class_ I64)))))))))
+               (args ())))))
+           ((id (Instr_id 2))
+            (ir
+             (X86
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+           ((id (Instr_id 7))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
+           ((id (Instr_id 8)) (ir (X86 (PUSH (Reg ((reg RCX) (class_ I64)))))))
+           ((id (Instr_id 9))
+            (ir
+             (X86
+              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 10))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
-           ((id (Instr_id 11))
-            (ir
-             (X86
-              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 12))
-            (ir
-             (X86
               (CALL (callee (Direct second)) (results (((reg RAX) (class_ I64))))
-               (args ((Reg ((reg R14) (class_ I64)))))))))
+               (args ())))))
+           ((id (Instr_id 11)) (ir (X86 (POP ((reg RCX) (class_ I64))))))
+           ((id (Instr_id 12))
+            (ir (X86 (ADD (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 13))
             (ir
              (X86
@@ -2117,22 +2136,21 @@ let%expect_test "call_chains" =
            ((id (Instr_id 15))
             (ir
              (X86
-              (MOV (Reg ((reg RSI) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RSI) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 16))
             (ir
              (X86
               (CALL (callee (Direct third)) (results (((reg RAX) (class_ I64))))
-               (args
-                ((Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))))
+               (args ())))))
            ((id (Instr_id 17))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 18))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 2))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+           ((id (Instr_id 32))
             (ir
              (X86_terminal
               ((JMP
@@ -2152,22 +2170,22 @@ let%expect_test "call_chains" =
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 40)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 41)) (ir (X86 (POP ((reg R14) (class_ I64))))))
+           ((id (Instr_id 41)) (ir (X86 (POP ((reg R12) (class_ I64))))))
            ((id (Instr_id 42)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 6)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
+           ((id (Instr_id 43)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args (((name init) (type_ I64)))) (name root) (prologue ()) (epilogue ())
       (bytes_for_clobber_saves 16) (bytes_for_padding 0) (bytes_for_spills 0)
       (bytes_statically_alloca'd 0))
      ((call_conv Default)
       (root
-       ((second__prologue (args (((name y3) (type_ I64))))
+       ((second__prologue (args (((name y1) (type_ I64))))
          (instrs
           (((id (Instr_id 14)) (ir (X86 (PUSH (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 13))
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 23)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 23)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 26))
             (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 27))
@@ -2179,7 +2197,7 @@ let%expect_test "call_chains" =
            ((id (Instr_id 29))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
            ((id (Instr_id 4))
             (ir
              (X86
@@ -2191,31 +2209,30 @@ let%expect_test "call_chains" =
           (((id (Instr_id 5))
             (ir
              (X86
-              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 1))
             (ir
              (X86
-              (MOV (Reg ((reg RSI) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RSI) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 6))
             (ir
              (X86
               (CALL (callee (Direct third)) (results (((reg RAX) (class_ I64))))
-               (args
-                ((Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))))
+               (args ())))))
            ((id (Instr_id 7))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 8))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 9))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 2)))))
+            (ir (X86 (ADD (Reg ((reg RBX) (class_ I64))) (Imm 2)))))
            ((id (Instr_id 10))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 24))
             (ir
              (X86_terminal
@@ -2236,7 +2253,7 @@ let%expect_test "call_chains" =
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 32)) (ir (X86 (POP ((reg R15) (class_ I64))))))
+           ((id (Instr_id 32)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
            ((id (Instr_id 33)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
            ((id (Instr_id 34)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args (((name y) (type_ I64)))) (name second) (prologue ()) (epilogue ())
@@ -2251,8 +2268,8 @@ let%expect_test "call_chains" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 13)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 12)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 13)) (ir (X86 (PUSH (Reg ((reg RBX) (class_ I64)))))))
+           ((id (Instr_id 12)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 24))
             (ir
              (X86
@@ -2266,11 +2283,11 @@ let%expect_test "call_chains" =
            ((id (Instr_id 29))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RDI) (class_ I64)))))))
            ((id (Instr_id 30))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg RSI) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg RSI) (class_ I64)))))))
            ((id (Instr_id 4))
             (ir
              (X86
@@ -2284,28 +2301,28 @@ let%expect_test "call_chains" =
           (((id (Instr_id 5))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 1))
             (ir
              (X86
-              (ADD (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (ADD (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 6))
             (ir
              (X86
-              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RDI) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 7))
             (ir
              (X86
               (CALL (callee (Direct helper)) (results (((reg RAX) (class_ I64))))
-               (args ((Reg ((reg R15) (class_ I64)))))))))
+               (args ())))))
            ((id (Instr_id 8))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
+              (MOV (Reg ((reg RBX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 9))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RBX) (class_ I64)))))))
            ((id (Instr_id 25))
             (ir
              (X86_terminal
@@ -2325,8 +2342,8 @@ let%expect_test "call_chains" =
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 33)) (ir (X86 (POP ((reg R15) (class_ I64))))))
-           ((id (Instr_id 34)) (ir (X86 (POP ((reg R14) (class_ I64))))))
+           ((id (Instr_id 33)) (ir (X86 (POP ((reg R12) (class_ I64))))))
+           ((id (Instr_id 34)) (ir (X86 (POP ((reg RBX) (class_ I64))))))
            ((id (Instr_id 35)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
            ((id (Instr_id 36)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args (((name u) (type_ I64)) ((name v) (type_ I64)))) (name third)
@@ -2411,18 +2428,19 @@ let%expect_test "fib" =
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
            ((id (Instr_id 66)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
-           ((id (Instr_id 67)) (ir (X86 (PUSH (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 68)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
-           ((id (Instr_id 69)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 67)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
+           ((id (Instr_id 68)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
+           ((id (Instr_id 69))
+            (ir (X86 (SUB (Reg ((reg RSP) (class_ I64))) (Imm 8)))))
            ((id (Instr_id 70))
             (ir (X86 (Tag_def NOOP (Reg ((reg RBP) (class_ I64)))))))
-           ((id (Instr_id 78))
+           ((id (Instr_id 77))
             (ir (X86 (JMP ((block ((id_hum %root) (args ()))) (args ())))))))))
         (%root (args ())
          (instrs
           (((id (Instr_id 57))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 10)))))
-           ((id (Instr_id 79))
+            (ir (X86 (MOV (Reg ((reg RDX) (class_ I64))) (Imm 10)))))
+           ((id (Instr_id 78))
             (ir
              (X86_terminal
               ((JMP ((block ((id_hum fib_start) (args ()))) (args ()))))))))))
@@ -2431,24 +2449,24 @@ let%expect_test "fib" =
           (((id (Instr_id 58))
             (ir
              (X86
-              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 6))
-            (ir (X86 (MOV (Reg ((reg R14) (class_ I64))) (Imm 0)))))
+            (ir (X86 (MOV (Reg ((reg R11) (class_ I64))) (Imm 0)))))
            ((id (Instr_id 21))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 1)))))
+            (ir (X86 (MOV (Reg ((reg R8) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 4))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 40))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
            ((id (Instr_id 41))
             (ir
              (X86
-              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
-           ((id (Instr_id 80))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
+           ((id (Instr_id 79))
             (ir
              (X86_terminal
               ((JMP
@@ -2463,10 +2481,10 @@ let%expect_test "fib" =
           (((name b%0) (type_ I64)) ((name count%0) (type_ I64))
            ((name a%0) (type_ I64))))
          (instrs
-          (((id (Instr_id 81))
+          (((id (Instr_id 80))
             (ir
              (X86_terminal
-              ((CMP (Reg ((reg R12) (class_ I64))) (Imm 0))
+              ((CMP (Reg ((reg R14) (class_ I64))) (Imm 0))
                (JNE
                 ((block ((id_hum intermediate_fib_check_to_fib_body) (args ())))
                  (args ()))
@@ -2474,45 +2492,45 @@ let%expect_test "fib" =
                   (args ())))))))))))
         (intermediate_fib_check_to_fib_body (args ())
          (instrs
-          (((id (Instr_id 82))
+          (((id (Instr_id 81))
             (ir (X86 (JMP ((block ((id_hum fib_body) (args ()))) (args ())))))))))
         (fib_body (args ())
          (instrs
           (((id (Instr_id 61))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
            ((id (Instr_id 2))
             (ir
              (X86
-              (ADD (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (ADD (Reg ((reg R15) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 1))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 23))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R8) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
            ((id (Instr_id 22))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 28))
-            (ir (X86 (SUB (Reg ((reg R15) (class_ I64))) (Imm 1)))))
+            (ir (X86 (SUB (Reg ((reg R11) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 29))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 43))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
            ((id (Instr_id 44))
             (ir
              (X86
-              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
-           ((id (Instr_id 83))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
+           ((id (Instr_id 82))
             (ir
              (X86_terminal
               ((JMP
@@ -2524,15 +2542,15 @@ let%expect_test "fib" =
                  (args ()))))))))))
         (intermediate_fib_check_to_fib_exit (args ())
          (instrs
-          (((id (Instr_id 84))
+          (((id (Instr_id 83))
             (ir (X86 (JMP ((block ((id_hum fib_exit) (args ()))) (args ())))))))))
         (fib_exit (args ())
          (instrs
           (((id (Instr_id 63))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
-           ((id (Instr_id 85))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RCX) (class_ I64)))))))
+           ((id (Instr_id 84))
             (ir
              (X86_terminal
               ((JMP
@@ -2546,19 +2564,18 @@ let%expect_test "fib" =
              (X86
               (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 71))
-            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 32)))))
+            (ir (X86 (SUB (Reg ((reg RBP) (class_ I64))) (Imm 24)))))
            ((id (Instr_id 72))
             (ir
              (X86
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 73)) (ir (X86 (POP ((reg R15) (class_ I64))))))
            ((id (Instr_id 74)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 75)) (ir (X86 (POP ((reg R13) (class_ I64))))))
-           ((id (Instr_id 76)) (ir (X86 (POP ((reg R12) (class_ I64))))))
-           ((id (Instr_id 77)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
-           ((id (Instr_id 86)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
+           ((id (Instr_id 75)) (ir (X86 (POP ((reg R12) (class_ I64))))))
+           ((id (Instr_id 76)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
+           ((id (Instr_id 85)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))))
       (args ()) (name root) (prologue ()) (epilogue ())
-      (bytes_for_clobber_saves 32) (bytes_for_padding 0) (bytes_for_spills 0)
+      (bytes_for_clobber_saves 24) (bytes_for_padding 8) (bytes_for_spills 0)
       (bytes_statically_alloca'd 0)))
     |}]
 ;;
@@ -2641,7 +2658,7 @@ let%expect_test "sum 100" =
             (ir
              (X86
               (MOV (Reg ((reg RBP) (class_ I64))) (Reg ((reg RSP) (class_ I64)))))))
-           ((id (Instr_id 79)) (ir (X86 (PUSH (Reg ((reg R13) (class_ I64)))))))
+           ((id (Instr_id 79)) (ir (X86 (PUSH (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 80)) (ir (X86 (PUSH (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 81)) (ir (X86 (PUSH (Reg ((reg R15) (class_ I64)))))))
            ((id (Instr_id 82))
@@ -2653,9 +2670,9 @@ let%expect_test "sum 100" =
         (start (args ())
          (instrs
           (((id (Instr_id 67))
-            (ir (X86 (MOV (Reg ((reg R14) (class_ I64))) (Imm 1)))))
+            (ir (X86 (MOV (Reg ((reg RDX) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 18))
-            (ir (X86 (MOV (Reg ((reg R15) (class_ I64))) (Imm 0)))))
+            (ir (X86 (MOV (Reg ((reg R12) (class_ I64))) (Imm 0)))))
            ((id (Instr_id 91))
             (ir
              (X86_terminal
@@ -2670,11 +2687,11 @@ let%expect_test "sum 100" =
           (((id (Instr_id 68))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 43))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R8) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 92))
             (ir
              (X86
@@ -2688,13 +2705,13 @@ let%expect_test "sum 100" =
           (((id (Instr_id 69))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg RCX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 4))
-            (ir (X86 (SUB (Reg ((reg R15) (class_ I64))) (Imm 100)))))
+            (ir (X86 (SUB (Reg ((reg RCX) (class_ I64))) (Imm 100)))))
            ((id (Instr_id 93))
             (ir
              (X86_terminal
-              ((CMP (Reg ((reg R15) (class_ I64))) (Imm 0))
+              ((CMP (Reg ((reg RCX) (class_ I64))) (Imm 0))
                (JNE
                 ((block ((id_hum intermediate_check_to_body) (args ())))
                  (args ()))
@@ -2709,17 +2726,17 @@ let%expect_test "sum 100" =
           (((id (Instr_id 71))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
            ((id (Instr_id 21))
             (ir
              (X86
-              (ADD (Reg ((reg R13) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (ADD (Reg ((reg RAX) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 6))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 25))
-            (ir (X86 (ADD (Reg ((reg R15) (class_ I64))) (Imm 1)))))
+            (ir (X86 (ADD (Reg ((reg R14) (class_ I64))) (Imm 1)))))
            ((id (Instr_id 95))
             (ir
              (X86_terminal
@@ -2734,11 +2751,11 @@ let%expect_test "sum 100" =
           (((id (Instr_id 72))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R11) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 45))
             (ir
              (X86
-              (MOV (Reg ((reg R13) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg R8) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 96))
             (ir
              (X86
@@ -2752,11 +2769,11 @@ let%expect_test "sum 100" =
           (((id (Instr_id 73))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
            ((id (Instr_id 47))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg RAX) (class_ I64)))))))
            ((id (Instr_id 97))
             (ir
              (X86
@@ -2770,7 +2787,7 @@ let%expect_test "sum 100" =
           (((id (Instr_id 74))
             (ir
              (X86
-              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg RAX) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 98))
             (ir
              (X86_terminal
@@ -2792,7 +2809,7 @@ let%expect_test "sum 100" =
               (MOV (Reg ((reg RSP) (class_ I64))) (Reg ((reg RBP) (class_ I64)))))))
            ((id (Instr_id 86)) (ir (X86 (POP ((reg R15) (class_ I64))))))
            ((id (Instr_id 87)) (ir (X86 (POP ((reg R14) (class_ I64))))))
-           ((id (Instr_id 88)) (ir (X86 (POP ((reg R13) (class_ I64))))))
+           ((id (Instr_id 88)) (ir (X86 (POP ((reg R12) (class_ I64))))))
            ((id (Instr_id 89)) (ir (X86 (POP ((reg RBP) (class_ I64))))))
            ((id (Instr_id 99)) (ir (X86 (RET ((Reg ((reg RAX) (class_ I64)))))))))))
         (intermediate_check_to_exit (args ())
@@ -2800,11 +2817,11 @@ let%expect_test "sum 100" =
           (((id (Instr_id 76))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R11) (class_ I64)))))))
            ((id (Instr_id 50))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R13) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R8) (class_ I64)))))))
            ((id (Instr_id 100))
             (ir
              (X86
@@ -2818,11 +2835,11 @@ let%expect_test "sum 100" =
           (((id (Instr_id 77))
             (ir
              (X86
-              (MOV (Reg ((reg R14) (class_ I64))) (Reg ((reg R14) (class_ I64)))))))
+              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg RDX) (class_ I64)))))))
            ((id (Instr_id 52))
             (ir
              (X86
-              (MOV (Reg ((reg R15) (class_ I64))) (Reg ((reg R15) (class_ I64)))))))
+              (MOV (Reg ((reg R12) (class_ I64))) (Reg ((reg R12) (class_ I64)))))))
            ((id (Instr_id 101))
             (ir
              (X86

@@ -429,14 +429,14 @@ let ir_to_arm64_ir ~this_call_conv t (ir : Ir.t) =
         let extra, reg_operand = ensure_reg_operand operand in
         pre @ extra, Call_callee.Indirect reg_operand
     in
-    [ Save_clobbers ]
-    @ callee_pre
+    callee_pre
     @ reg_arg_moves
-    @ [ Call
+    @ [ Save_clobbers
+      ; Call
           { callee = call_callee; results = updated_results; args = call_args }
+      ; Restore_clobbers
       ]
     @ post_moves
-    @ [ Restore_clobbers ]
   | Alloca { dest; size = Ir.Lit_or_var.Lit i } ->
     [ alloca (Reg (reg_of_var t dest)) i ]
   | Alloca { dest; size = Ir.Lit_or_var.Var v } ->

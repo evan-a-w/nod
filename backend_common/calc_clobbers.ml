@@ -34,12 +34,12 @@ module M (A : Arch.S) = struct
           | None -> ()
           | Some fn -> uses_fn function_.name fn));
       Hashtbl.add_exn defs ~key:function_.name ~data:!this_defs);
-    ~edges, ~defs
+    edges, defs
   ;;
 
   let init_state (functions : Function.t String.Map.t) : t String.Map.t =
     (* dumb algo to work out clobbers, I think doing scc to sort out cycles first would make it O(n) instead *)
-    let ~edges, ~defs = calc_edges functions in
+    let edges, defs = calc_edges functions in
     let worklist = Queue.create () in
     let clobbers = String.Table.create () in
     let to_restore = String.Table.create () in

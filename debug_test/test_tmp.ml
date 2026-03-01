@@ -26,7 +26,7 @@ let test_cfg s =
       program.Program.functions
       ~f:
         (fun
-          { Nod_ir.Function.root = ~root:_, ~blocks:_, ~in_order:blocks; _ } ->
+          { Nod_ir.Function.root = (_, _, blocks); _ } ->
         Nod_vec.iter blocks ~f:(fun block ->
           let instrs =
             Instr_state.to_ir_list (Block.instructions block)
@@ -175,7 +175,8 @@ let%expect_test "temp alloca passed to child; child loads value" =
     in
     String.Map.of_alist_exn [ "root", root; "child", child ]
   in
-  run_functions mk_functions "41"
+  run_functions mk_functions "41";
+  [%expect {| |}]
 ;;
 
 (* let%expect_test "temp memory asm" = *)
@@ -513,36 +514,36 @@ let%expect_test "borked regaloc" =
          (((name arg_reg4) (type_ I64)) (Reg ((reg X5) (class_ I64))))
          (((name arg_reg5) (type_ I64)) (Reg ((reg X6) (class_ I64))))
          (((name arg_reg6) (type_ I64)) (Reg ((reg X7) (class_ I64))))
-         (((name res) (type_ I64)) (Reg ((reg X28) (class_ I64))))
+         (((name res) (type_ I64)) (Reg ((reg X19) (class_ I64))))
          (((name res__0) (type_ I64)) (Reg ((reg X0) (class_ I64))))
          (((name tmp_force_physical) (type_ I64)) (Reg ((reg X0) (class_ I64)))))))
       ()
       ((function_name sum8)
        (assignments
-        ((((name a) (type_ I64)) (Reg ((reg X21) (class_ I64))))
+        ((((name a) (type_ I64)) (Reg ((reg X10) (class_ I64))))
          (((name a0) (type_ I64)) (Reg ((reg X0) (class_ I64))))
-         (((name b) (type_ I64)) (Reg ((reg X28) (class_ I64))))
+         (((name b) (type_ I64)) (Reg ((reg X19) (class_ I64))))
          (((name b0) (type_ I64)) (Reg ((reg X1) (class_ I64))))
-         (((name c) (type_ I64)) (Reg ((reg X22) (class_ I64))))
+         (((name c) (type_ I64)) (Reg ((reg X1) (class_ I64))))
          (((name c0) (type_ I64)) (Reg ((reg X2) (class_ I64))))
-         (((name d) (type_ I64)) (Reg ((reg X23) (class_ I64))))
+         (((name d) (type_ I64)) (Reg ((reg X24) (class_ I64))))
          (((name d0) (type_ I64)) (Reg ((reg X3) (class_ I64))))
-         (((name e) (type_ I64)) (Reg ((reg X24) (class_ I64))))
+         (((name e) (type_ I64)) (Reg ((reg X23) (class_ I64))))
          (((name e0) (type_ I64)) (Reg ((reg X4) (class_ I64))))
-         (((name f) (type_ I64)) (Reg ((reg X25) (class_ I64))))
+         (((name f) (type_ I64)) (Reg ((reg X8) (class_ I64))))
          (((name f0) (type_ I64)) (Reg ((reg X5) (class_ I64))))
-         (((name g) (type_ I64)) (Reg ((reg X26) (class_ I64))))
+         (((name g) (type_ I64)) (Reg ((reg X0) (class_ I64))))
          (((name g0) (type_ I64)) (Reg ((reg X6) (class_ I64))))
-         (((name h) (type_ I64)) (Reg ((reg X27) (class_ I64))))
+         (((name h) (type_ I64)) (Reg ((reg X12) (class_ I64))))
          (((name h0) (type_ I64)) (Reg ((reg X7) (class_ I64))))
          (((name res__0) (type_ I64)) (Reg ((reg X0) (class_ I64))))
-         (((name t0) (type_ I64)) (Reg ((reg X28) (class_ I64))))
-         (((name t1) (type_ I64)) (Reg ((reg X28) (class_ I64))))
-         (((name t2) (type_ I64)) (Reg ((reg X28) (class_ I64))))
-         (((name t3) (type_ I64)) (Reg ((reg X28) (class_ I64))))
-         (((name t4) (type_ I64)) (Reg ((reg X28) (class_ I64))))
-         (((name t5) (type_ I64)) (Reg ((reg X28) (class_ I64))))
-         (((name t6) (type_ I64)) (Reg ((reg X28) (class_ I64)))))))
+         (((name t0) (type_ I64)) (Reg ((reg X7) (class_ I64))))
+         (((name t1) (type_ I64)) (Reg ((reg X25) (class_ I64))))
+         (((name t2) (type_ I64)) (Reg ((reg X9) (class_ I64))))
+         (((name t3) (type_ I64)) (Reg ((reg X10) (class_ I64))))
+         (((name t4) (type_ I64)) (Reg ((reg X3) (class_ I64))))
+         (((name t5) (type_ I64)) (Reg ((reg X3) (class_ I64))))
+         (((name t6) (type_ I64)) (Reg ((reg X10) (class_ I64)))))))
       ((((name a0) (type_ I64)) ((name b0) (type_ I64)))
        (((name a0) (type_ I64)) ((name c0) (type_ I64)))
        (((name a0) (type_ I64)) ((name d0) (type_ I64)))
@@ -662,7 +663,7 @@ let%expect_test "borked" =
     _root:
       push rbp
       mov rbp, rsp
-      push r15
+      push rbx
       sub rsp, 8
     root___root:
       push 8
@@ -674,13 +675,12 @@ let%expect_test "borked" =
       mov r8, 5
       mov r9, 6
       call _sum8
-      mov r15, rax
       add rsp, 16
-      mov rax, r15
+      mov rbx, rax
     root__root__epilogue:
       sub rbp, 8
       mov rsp, rbp
-      pop r15
+      pop rbx
       pop rbp
       ret
 
@@ -694,22 +694,30 @@ let%expect_test "borked" =
       push r14
       push r15
       sub rsp, 8
-      mov r13, [rbp + 16]
-      mov r14, [rbp + 24]
-      mov r15, rdi
-      mov rbx, rsi
-      mov r10, rcx
-      mov r11, r8
-      mov r12, r9
+      mov r14, [rbp + 16]
+      mov r15, [rbp + 24]
+      mov r13, rdi
+      mov rax, rsi
+      mov r11, rdx
+      mov r12, rcx
+      mov r10, r8
+      mov rbx, r14
+      mov rdx, r15
     sum8___root:
-      add r15, rbx
-      add r15, rdx
-      add r15, r10
+      mov r14, r13
+      add r14, rax
+      mov r15, r14
       add r15, r11
       add r15, r12
-      add r15, r13
-      add r15, r14
-      mov rax, r15
+      mov rcx, r15
+      add rcx, r10
+      mov r14, rcx
+      add r14, r9
+      mov r9, r14
+      add r9, rbx
+      mov rcx, r9
+      add rcx, rdx
+      mov rax, rcx
     sum8__sum8__epilogue:
       sub rbp, 40
       mov rsp, rbp
@@ -809,7 +817,7 @@ let%expect_test "debug borked opt x86" =
            ((id (Instr_id 28))
             (ir
              (Arm64
-              (Store (src (Reg ((reg X28) (class_ I64))))
+              (Store (src (Reg ((reg X19) (class_ I64))))
                (addr (Mem ((reg SP) (class_ I64)) 0))))))
            ((id (Instr_id 29))
             (ir
@@ -857,13 +865,13 @@ let%expect_test "debug borked opt x86" =
            ((id (Instr_id 0))
             (ir
              (Arm64
-              (Move (dst ((reg X28) (class_ I64)))
+              (Move (dst ((reg X19) (class_ I64)))
                (src (Reg ((reg X0) (class_ I64))))))))
            ((id (Instr_id 4))
             (ir
              (Arm64
               (Move (dst ((reg X0) (class_ I64)))
-               (src (Reg ((reg X28) (class_ I64))))))))
+               (src (Reg ((reg X19) (class_ I64))))))))
            ((id (Instr_id 26))
             (ir
              (Arm64_terminal
@@ -886,7 +894,7 @@ let%expect_test "debug borked opt x86" =
            ((id (Instr_id 34))
             (ir
              (Arm64
-              (Load (dst ((reg X28) (class_ I64)))
+              (Load (dst ((reg X19) (class_ I64)))
                (addr (Mem ((reg SP) (class_ I64)) 0))))))
            ((id (Instr_id 35))
             (ir
@@ -921,140 +929,120 @@ let%expect_test "debug borked opt x86" =
             (ir
              (Arm64
               (Int_binary (op Sub) (dst ((reg SP) (class_ I64)))
-               (lhs (Reg ((reg SP) (class_ I64)))) (rhs (Imm 80))))))
+               (lhs (Reg ((reg SP) (class_ I64)))) (rhs (Imm 48))))))
            ((id (Instr_id 29))
             (ir
              (Arm64
-              (Store (src (Reg ((reg X21) (class_ I64))))
+              (Store (src (Reg ((reg X19) (class_ I64))))
                (addr (Mem ((reg SP) (class_ I64)) 0))))))
            ((id (Instr_id 28))
             (ir
              (Arm64
-              (Store (src (Reg ((reg X22) (class_ I64))))
+              (Store (src (Reg ((reg X23) (class_ I64))))
                (addr (Mem ((reg SP) (class_ I64)) 8))))))
            ((id (Instr_id 27))
             (ir
              (Arm64
-              (Store (src (Reg ((reg X23) (class_ I64))))
+              (Store (src (Reg ((reg X24) (class_ I64))))
                (addr (Mem ((reg SP) (class_ I64)) 16))))))
            ((id (Instr_id 26))
             (ir
              (Arm64
-              (Store (src (Reg ((reg X24) (class_ I64))))
+              (Store (src (Reg ((reg X25) (class_ I64))))
                (addr (Mem ((reg SP) (class_ I64)) 24))))))
            ((id (Instr_id 25))
             (ir
              (Arm64
-              (Store (src (Reg ((reg X25) (class_ I64))))
+              (Store (src (Reg ((reg X29) (class_ I64))))
                (addr (Mem ((reg SP) (class_ I64)) 32))))))
            ((id (Instr_id 24))
             (ir
              (Arm64
-              (Store (src (Reg ((reg X26) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 40))))))
-           ((id (Instr_id 12))
-            (ir
-             (Arm64
-              (Store (src (Reg ((reg X27) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 48))))))
-           ((id (Instr_id 13))
-            (ir
-             (Arm64
-              (Store (src (Reg ((reg X28) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 56))))))
-           ((id (Instr_id 14))
-            (ir
-             (Arm64
-              (Store (src (Reg ((reg X29) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 64))))))
-           ((id (Instr_id 15))
-            (ir
-             (Arm64
               (Move (dst ((reg X29) (class_ I64)))
                (src (Reg ((reg SP) (class_ I64))))))))
-           ((id (Instr_id 16))
+           ((id (Instr_id 12))
             (ir
              (Arm64
               (Move (dst ((reg X0) (class_ I64)))
                (src (Reg ((reg X0) (class_ I64))))))))
-           ((id (Instr_id 17))
+           ((id (Instr_id 13))
             (ir
              (Arm64
               (Move (dst ((reg X1) (class_ I64)))
                (src (Reg ((reg X1) (class_ I64))))))))
-           ((id (Instr_id 18))
+           ((id (Instr_id 14))
             (ir
              (Arm64
               (Move (dst ((reg X2) (class_ I64)))
                (src (Reg ((reg X2) (class_ I64))))))))
-           ((id (Instr_id 19))
+           ((id (Instr_id 15))
             (ir
              (Arm64
               (Move (dst ((reg X3) (class_ I64)))
                (src (Reg ((reg X3) (class_ I64))))))))
-           ((id (Instr_id 20))
+           ((id (Instr_id 16))
             (ir
              (Arm64
               (Move (dst ((reg X4) (class_ I64)))
                (src (Reg ((reg X4) (class_ I64))))))))
-           ((id (Instr_id 36))
+           ((id (Instr_id 17))
             (ir
              (Arm64
               (Move (dst ((reg X5) (class_ I64)))
                (src (Reg ((reg X5) (class_ I64))))))))
-           ((id (Instr_id 39))
+           ((id (Instr_id 18))
             (ir
              (Arm64
               (Move (dst ((reg X6) (class_ I64)))
                (src (Reg ((reg X6) (class_ I64))))))))
-           ((id (Instr_id 40))
+           ((id (Instr_id 19))
             (ir
              (Arm64
               (Move (dst ((reg X7) (class_ I64)))
                (src (Reg ((reg X7) (class_ I64))))))))
-           ((id (Instr_id 41))
+           ((id (Instr_id 20))
             (ir (Arm64 (Tag_def Nop (Reg ((reg X29) (class_ I64)))))))
-           ((id (Instr_id 42))
+           ((id (Instr_id 36))
             (ir
              (Arm64
-              (Move (dst ((reg X21) (class_ I64)))
+              (Move (dst ((reg X10) (class_ I64)))
                (src (Reg ((reg X0) (class_ I64))))))))
-           ((id (Instr_id 43))
+           ((id (Instr_id 39))
             (ir
              (Arm64
-              (Move (dst ((reg X28) (class_ I64)))
+              (Move (dst ((reg X19) (class_ I64)))
                (src (Reg ((reg X1) (class_ I64))))))))
-           ((id (Instr_id 44))
+           ((id (Instr_id 40))
             (ir
              (Arm64
-              (Move (dst ((reg X22) (class_ I64)))
+              (Move (dst ((reg X1) (class_ I64)))
                (src (Reg ((reg X2) (class_ I64))))))))
-           ((id (Instr_id 45))
-            (ir
-             (Arm64
-              (Move (dst ((reg X23) (class_ I64)))
-               (src (Reg ((reg X3) (class_ I64))))))))
-           ((id (Instr_id 46))
+           ((id (Instr_id 41))
             (ir
              (Arm64
               (Move (dst ((reg X24) (class_ I64)))
+               (src (Reg ((reg X3) (class_ I64))))))))
+           ((id (Instr_id 42))
+            (ir
+             (Arm64
+              (Move (dst ((reg X23) (class_ I64)))
                (src (Reg ((reg X4) (class_ I64))))))))
-           ((id (Instr_id 47))
+           ((id (Instr_id 43))
             (ir
              (Arm64
-              (Move (dst ((reg X25) (class_ I64)))
+              (Move (dst ((reg X8) (class_ I64)))
                (src (Reg ((reg X5) (class_ I64))))))))
-           ((id (Instr_id 48))
+           ((id (Instr_id 44))
             (ir
              (Arm64
-              (Move (dst ((reg X26) (class_ I64)))
+              (Move (dst ((reg X0) (class_ I64)))
                (src (Reg ((reg X6) (class_ I64))))))))
-           ((id (Instr_id 49))
+           ((id (Instr_id 45))
             (ir
              (Arm64
-              (Move (dst ((reg X27) (class_ I64)))
+              (Move (dst ((reg X12) (class_ I64)))
                (src (Reg ((reg X7) (class_ I64))))))))
-           ((id (Instr_id 61))
+           ((id (Instr_id 53))
             (ir
              (Arm64
               (Jump
@@ -1075,51 +1063,51 @@ let%expect_test "debug borked opt x86" =
           (((id (Instr_id 37))
             (ir
              (Arm64
-              (Int_binary (op Add) (dst ((reg X28) (class_ I64)))
-               (lhs (Reg ((reg X21) (class_ I64))))
-               (rhs (Reg ((reg X28) (class_ I64))))))))
+              (Int_binary (op Add) (dst ((reg X7) (class_ I64)))
+               (lhs (Reg ((reg X10) (class_ I64))))
+               (rhs (Reg ((reg X19) (class_ I64))))))))
            ((id (Instr_id 10))
             (ir
              (Arm64
-              (Int_binary (op Add) (dst ((reg X28) (class_ I64)))
-               (lhs (Reg ((reg X28) (class_ I64))))
-               (rhs (Reg ((reg X22) (class_ I64))))))))
+              (Int_binary (op Add) (dst ((reg X25) (class_ I64)))
+               (lhs (Reg ((reg X7) (class_ I64))))
+               (rhs (Reg ((reg X1) (class_ I64))))))))
            ((id (Instr_id 9))
             (ir
              (Arm64
-              (Int_binary (op Add) (dst ((reg X28) (class_ I64)))
-               (lhs (Reg ((reg X28) (class_ I64))))
-               (rhs (Reg ((reg X23) (class_ I64))))))))
+              (Int_binary (op Add) (dst ((reg X9) (class_ I64)))
+               (lhs (Reg ((reg X25) (class_ I64))))
+               (rhs (Reg ((reg X24) (class_ I64))))))))
            ((id (Instr_id 0))
             (ir
              (Arm64
-              (Int_binary (op Add) (dst ((reg X28) (class_ I64)))
-               (lhs (Reg ((reg X28) (class_ I64))))
-               (rhs (Reg ((reg X24) (class_ I64))))))))
+              (Int_binary (op Add) (dst ((reg X10) (class_ I64)))
+               (lhs (Reg ((reg X9) (class_ I64))))
+               (rhs (Reg ((reg X23) (class_ I64))))))))
            ((id (Instr_id 1))
             (ir
              (Arm64
-              (Int_binary (op Add) (dst ((reg X28) (class_ I64)))
-               (lhs (Reg ((reg X28) (class_ I64))))
-               (rhs (Reg ((reg X25) (class_ I64))))))))
+              (Int_binary (op Add) (dst ((reg X3) (class_ I64)))
+               (lhs (Reg ((reg X10) (class_ I64))))
+               (rhs (Reg ((reg X8) (class_ I64))))))))
            ((id (Instr_id 2))
             (ir
              (Arm64
-              (Int_binary (op Add) (dst ((reg X28) (class_ I64)))
-               (lhs (Reg ((reg X28) (class_ I64))))
-               (rhs (Reg ((reg X26) (class_ I64))))))))
+              (Int_binary (op Add) (dst ((reg X3) (class_ I64)))
+               (lhs (Reg ((reg X3) (class_ I64))))
+               (rhs (Reg ((reg X0) (class_ I64))))))))
            ((id (Instr_id 3))
             (ir
              (Arm64
-              (Int_binary (op Add) (dst ((reg X28) (class_ I64)))
-               (lhs (Reg ((reg X28) (class_ I64))))
-               (rhs (Reg ((reg X27) (class_ I64))))))))
+              (Int_binary (op Add) (dst ((reg X10) (class_ I64)))
+               (lhs (Reg ((reg X3) (class_ I64))))
+               (rhs (Reg ((reg X12) (class_ I64))))))))
            ((id (Instr_id 4))
             (ir
              (Arm64
               (Move (dst ((reg X0) (class_ I64)))
-               (src (Reg ((reg X28) (class_ I64))))))))
-           ((id (Instr_id 62))
+               (src (Reg ((reg X10) (class_ I64))))))))
+           ((id (Instr_id 54))
             (ir
              (Arm64_terminal
               ((Jump
@@ -1133,68 +1121,48 @@ let%expect_test "debug borked opt x86" =
              (Arm64
               (Move (dst ((reg X0) (class_ I64)))
                (src (Reg ((reg X0) (class_ I64))))))))
-           ((id (Instr_id 50))
+           ((id (Instr_id 46))
             (ir
              (Arm64
               (Move (dst ((reg SP) (class_ I64)))
                (src (Reg ((reg X29) (class_ I64))))))))
-           ((id (Instr_id 51))
+           ((id (Instr_id 47))
             (ir
              (Arm64
-              (Load (dst ((reg X21) (class_ I64)))
+              (Load (dst ((reg X19) (class_ I64)))
                (addr (Mem ((reg SP) (class_ I64)) 0))))))
-           ((id (Instr_id 52))
-            (ir
-             (Arm64
-              (Load (dst ((reg X22) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 8))))))
-           ((id (Instr_id 53))
+           ((id (Instr_id 48))
             (ir
              (Arm64
               (Load (dst ((reg X23) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 16))))))
-           ((id (Instr_id 54))
+               (addr (Mem ((reg SP) (class_ I64)) 8))))))
+           ((id (Instr_id 49))
             (ir
              (Arm64
               (Load (dst ((reg X24) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 24))))))
-           ((id (Instr_id 55))
+               (addr (Mem ((reg SP) (class_ I64)) 16))))))
+           ((id (Instr_id 50))
             (ir
              (Arm64
               (Load (dst ((reg X25) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 32))))))
-           ((id (Instr_id 56))
-            (ir
-             (Arm64
-              (Load (dst ((reg X26) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 40))))))
-           ((id (Instr_id 57))
-            (ir
-             (Arm64
-              (Load (dst ((reg X27) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 48))))))
-           ((id (Instr_id 58))
-            (ir
-             (Arm64
-              (Load (dst ((reg X28) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 56))))))
-           ((id (Instr_id 59))
+               (addr (Mem ((reg SP) (class_ I64)) 24))))))
+           ((id (Instr_id 51))
             (ir
              (Arm64
               (Load (dst ((reg X29) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 64))))))
-           ((id (Instr_id 60))
+               (addr (Mem ((reg SP) (class_ I64)) 32))))))
+           ((id (Instr_id 52))
             (ir
              (Arm64
               (Int_binary (op Add) (dst ((reg SP) (class_ I64)))
-               (lhs (Reg ((reg SP) (class_ I64)))) (rhs (Imm 80))))))
-           ((id (Instr_id 63))
+               (lhs (Reg ((reg SP) (class_ I64)))) (rhs (Imm 48))))))
+           ((id (Instr_id 55))
             (ir (Arm64 (Ret ((Reg ((reg X0) (class_ I64)))))))))))))
       (args
        (((name a) (type_ I64)) ((name b) (type_ I64)) ((name c) (type_ I64))
         ((name d) (type_ I64)) ((name e) (type_ I64)) ((name f) (type_ I64))
         ((name g) (type_ I64)) ((name h) (type_ I64))))
-      (name sum8) (prologue ()) (epilogue ()) (bytes_for_clobber_saves 72)
+      (name sum8) (prologue ()) (epilogue ()) (bytes_for_clobber_saves 40)
       (bytes_for_padding 0) (bytes_for_spills 0) (bytes_statically_alloca'd 0)))
     |}]
 ;;
@@ -1225,8 +1193,6 @@ let%expect_test "debug borked" =
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | ir                                                                                                                                                                                    | Ir.defs ir                               |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
-      | {Arm64,Save_clobbers}                                                                                                                                                                 | {}                                       |
-      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Allocated((name arg_reg)(type_ I64))(X0)))(class_ I64)))(src(Imm 1))))                                                                                           | (((name arg_reg)(type_ I64)))            |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Allocated((name arg_reg0)(type_ I64))(X1)))(class_ I64)))(src(Imm 2))))                                                                                          | (((name arg_reg0)(type_ I64)))           |
@@ -1243,11 +1209,13 @@ let%expect_test "debug borked" =
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Allocated((name arg_reg6)(type_ I64))(X7)))(class_ I64)))(src(Imm 8))))                                                                                          | (((name arg_reg6)(type_ I64)))           |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
+      | {Arm64,Save_clobbers}                                                                                                                                                                 | {}                                       |
+      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Call(callee(Direct sum8))(results(((reg(Allocated((name tmp_force_physical)(type_ I64))(X0)))(class_ I64))))(args((Imm 1)(Imm 2)(Imm 3)(Imm 4)(Imm 5)(Imm 6)(Imm 7)(Imm 8))))) | (((name tmp_force_physical)(type_ I64))) |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
-      | (Arm64(Move(dst((reg(Unallocated((name res)(type_ I64))))(class_ I64)))(src(Reg((reg(Allocated((name tmp_force_physical)(type_ I64))(X0)))(class_ I64))))))                           | (((name res)(type_ I64)))                |
-      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | {Arm64,Restore_clobbers}                                                                                                                                                              | {}                                       |
+      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
+      | (Arm64(Move(dst((reg(Unallocated((name res)(type_ I64))))(class_ I64)))(src(Reg((reg(Allocated((name tmp_force_physical)(type_ I64))(X0)))(class_ I64))))))                           | (((name res)(type_ I64)))                |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Unallocated((name res__0)(type_ I64))))(class_ I64)))(src(Reg((reg(Unallocated((name res)(type_ I64))))(class_ I64))))))                                         | (((name res__0)(type_ I64)))             |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
@@ -1360,8 +1328,6 @@ let%expect_test "debug borked opt" =
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | ir                                                                                                                                                                                    | Ir.defs ir                               |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
-      | {Arm64,Save_clobbers}                                                                                                                                                                 | {}                                       |
-      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Allocated((name arg_reg)(type_ I64))(X0)))(class_ I64)))(src(Imm 1))))                                                                                           | (((name arg_reg)(type_ I64)))            |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Allocated((name arg_reg0)(type_ I64))(X1)))(class_ I64)))(src(Imm 2))))                                                                                          | (((name arg_reg0)(type_ I64)))           |
@@ -1378,11 +1344,13 @@ let%expect_test "debug borked opt" =
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Allocated((name arg_reg6)(type_ I64))(X7)))(class_ I64)))(src(Imm 8))))                                                                                          | (((name arg_reg6)(type_ I64)))           |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
+      | {Arm64,Save_clobbers}                                                                                                                                                                 | {}                                       |
+      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Call(callee(Direct sum8))(results(((reg(Allocated((name tmp_force_physical)(type_ I64))(X0)))(class_ I64))))(args((Imm 1)(Imm 2)(Imm 3)(Imm 4)(Imm 5)(Imm 6)(Imm 7)(Imm 8))))) | (((name tmp_force_physical)(type_ I64))) |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
-      | (Arm64(Move(dst((reg(Unallocated((name res)(type_ I64))))(class_ I64)))(src(Reg((reg(Allocated((name tmp_force_physical)(type_ I64))(X0)))(class_ I64))))))                           | (((name res)(type_ I64)))                |
-      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | {Arm64,Restore_clobbers}                                                                                                                                                              | {}                                       |
+      +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
+      | (Arm64(Move(dst((reg(Unallocated((name res)(type_ I64))))(class_ I64)))(src(Reg((reg(Allocated((name tmp_force_physical)(type_ I64))(X0)))(class_ I64))))))                           | (((name res)(type_ I64)))                |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
       | (Arm64(Move(dst((reg(Unallocated((name res__0)(type_ I64))))(class_ I64)))(src(Reg((reg(Unallocated((name res)(type_ I64))))(class_ I64))))))                                         | (((name res__0)(type_ I64)))             |
       +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+

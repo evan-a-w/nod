@@ -13,7 +13,7 @@ let sexp_of_t sexp_of_block { id; ir; next = _; prev = _ } =
   [%message (id : Instr_id.t) (ir : (Value_state.t, block) Nod_ir.Ir.t)]
 ;;
 
-let rec iter t ~(local_ f) =
+let rec iter t ~f =
   match t with
   | None -> ()
   | Some t ->

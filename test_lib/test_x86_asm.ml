@@ -78,18 +78,18 @@ let%expect_test "super triv lowers to assembly" =
     root:
       push rbp
       mov rbp, rsp
-      push r14
-      push r15
+      push rbx
+      sub rsp, 8
     root__a:
-      mov r14, 10
-      mov r15, 20
-      sub r15, r14
-      mov rax, r15
+      mov rdx, 10
+      mov rbx, 20
+      mov r11, rbx
+      sub r11, rdx
+      mov rax, r11
     root__root__epilogue:
-      sub rbp, 16
+      sub rbp, 8
       mov rsp, rbp
-      pop r15
-      pop r14
+      pop rbx
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -207,36 +207,42 @@ let%expect_test "branches lower with labels" =
     root:
       push rbp
       mov rbp, rsp
-      push r14
-      push r15
+      push rbx
+      push r12
     root__a:
-      mov r14, 10
-      mov r15, 20
-      sub r15, r14
+      mov rdx, 10
+      mov rbx, 20
+      mov r11, rbx
+      sub r11, rdx
     root__intermediate_a_to_b:
       jmp root__b
     root__intermediate_a_to_c:
       jmp root__c
     root__b:
-      add r15, 5
+      mov r12, r11
+      add r12, 5
       jmp root__intermediate_b_to_end0
     root__c:
-      mov r15, 0
+      mov rbx, 0
       jmp root__intermediate_c_to_end0
     root__intermediate_b_to_end0:
+      mov rcx, r12
       jmp root__end
     root__intermediate_b_to_end:
+      mov rcx, r12
       jmp root__end
     root__intermediate_c_to_end0:
+      mov rcx, rbx
       jmp root__end
     root__intermediate_c_to_end:
+      mov rcx, rbx
     root__end:
-      mov rax, r15
+      mov rax, rcx
     root__root__epilogue:
       sub rbp, 16
       mov rsp, rbp
-      pop r15
-      pop r14
+      pop r12
+      pop rbx
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -253,47 +259,58 @@ let%expect_test "recursive fib" =
     fib:
       push rbp
       mov rbp, rsp
-      push r13
+      push r12
       push r14
       push r15
       sub rsp, 8
-      mov r14, rdi
+      mov r12, rdi
     fib___root:
-      cmp r14, 0
+      cmp r12, 0
       je fib__intermediate__root_to_ret_1
     fib__intermediate__root_to_check1_:
       jmp fib__check1_
     fib__intermediate__root_to_ret_1:
+      mov rcx, r10
       jmp fib__ret_1
     fib__check1_:
-      mov r15, r14
-      sub r15, 1
-      cmp r15, 0
+      mov r11, r12
+      sub r11, 1
+      cmp r11, 0
       je fib__intermediate_check1__to_ret_1
     fib__intermediate_check1__to_rec:
       jmp fib__rec
     fib__intermediate_check1__to_ret_1:
+      mov r10, r11
     fib__ret_1:
       mov r15, 1
       mov rax, r15
       jmp fib__fib__epilogue
     fib__rec:
-      mov rdi, r15
+      sub rsp, 8
+      push r11
+      mov rdi, r11
       call fib
-      mov r13, rax
-      sub r15, 1
-      mov rdi, r15
+      pop r11
+      add rsp, 8
+      mov r10, rax
+      mov r14, r11
+      sub r14, 1
+      sub rsp, 8
+      push r10
+      mov rdi, r14
       call fib
-      mov r14, rax
-      mov r15, r13
-      add r15, r14
-      mov rax, r15
+      pop r10
+      add rsp, 8
+      mov r8, rax
+      mov r11, r10
+      add r11, r8
+      mov rax, r11
     fib__fib__epilogue:
       sub rbp, 24
       mov rsp, rbp
       pop r15
       pop r14
-      pop r13
+      pop r12
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -317,18 +334,19 @@ ret %result
     root:
       push rbp
       mov rbp, rsp
-      push r15
+      push r14
       sub rsp, 8
     root___root:
-      mov xmm15, 3
-      mov xmm14, 7
-      addsd xmm15, xmm14
-      cvttsd2si r15, xmm15
-      mov rax, r15
+      mov xmm3, 3
+      mov xmm1, 7
+      movsd xmm11, xmm3
+      addsd xmm11, xmm1
+      cvttsd2si r14, xmm11
+      mov rax, r14
     root__root__epilogue:
       sub rbp, 8
       mov rsp, rbp
-      pop r15
+      pop r14
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -370,24 +388,21 @@ root() {
     root:
       push rbp
       mov rbp, rsp
-      push r13
-      push r14
-      push r15
-      sub rsp, 8
+      push rbx
+      push r12
     root___root:
-      lea r15, [rip + g]
-      mov r13, [r15]
-      lea r15, [rip + pair]
-      mov r14, [r15 + 8]
-      mov r15, r13
-      add r15, r14
-      mov rax, r15
+      lea rdx, [rip + g]
+      mov rbx, [rdx]
+      lea r11, [rip + pair]
+      mov r12, [r11 + 8]
+      mov rcx, rbx
+      add rcx, r12
+      mov rax, rcx
     root__root__epilogue:
-      sub rbp, 24
+      sub rbp, 16
       mov rsp, rbp
-      pop r15
-      pop r14
-      pop r13
+      pop r12
+      pop rbx
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -418,21 +433,22 @@ root() {
     root:
       push rbp
       mov rbp, rsp
-      push r14
-      push r15
+      push rbx
+      push r12
     root___root:
-      mov r14, 123
-      lea r15, [rip + g]
-      mov [r15], r14
-      lea r15, [rip + g]
-      mov r15, [r15]
-      add r15, r14
-      mov rax, r15
+      mov rdx, 123
+      lea rbx, [rip + g]
+      mov [rbx], rdx
+      lea r11, [rip + g]
+      mov r12, [r11]
+      mov rcx, r12
+      add rcx, rdx
+      mov rax, rcx
     root__root__epilogue:
       sub rbp, 16
       mov rsp, rbp
-      pop r15
-      pop r14
+      pop r12
+      pop rbx
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -464,17 +480,18 @@ root() {
     root:
       push rbp
       mov rbp, rsp
-      push r15
+      push rbx
       sub rsp, 8
     root___root:
-      lea r15, [rip + buf]
-      add r15, 8
-      mov r15, [r15]
-      mov rax, r15
+      lea rdx, [rip + buf]
+      mov rbx, rdx
+      add rbx, 8
+      mov r11, [rbx]
+      mov rax, r11
     root__root__epilogue:
       sub rbp, 8
       mov rsp, rbp
-      pop r15
+      pop rbx
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -506,16 +523,18 @@ root() {
     id:
       push rbp
       mov rbp, rsp
-      push r15
-      sub rsp, 8
-      mov r15, rdi
+      push rbx
+      push r12
+      mov rbx, rdi
     id___root:
-      mov r15, 0
-      mov rax, r15
+      mov r11, rbx
+      mov r12, 0
+      mov rax, r12
     id__id__epilogue:
-      sub rbp, 8
+      sub rbp, 16
       mov rsp, rbp
-      pop r15
+      pop r12
+      pop rbx
       pop rbp
       ret
 
@@ -523,18 +542,14 @@ root() {
     root:
       push rbp
       mov rbp, rsp
-      push r15
-      sub rsp, 8
     root___root:
-      lea r15, [rip + g]
-      mov rdi, r15
+      lea rdx, [rip + g]
+      mov rdi, rdx
       call id
-      mov r15, 0
-      mov rax, r15
+      mov r11, 0
+      mov rax, r11
     root__root__epilogue:
-      sub rbp, 8
       mov rsp, rbp
-      pop r15
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits
@@ -584,15 +599,11 @@ root() {
     root:
       push rbp
       mov rbp, rsp
-      push r15
-      sub rsp, 8
     root___root:
-      mov r15, 0
-      mov rax, r15
+      mov rdx, 0
+      mov rax, rdx
     root__root__epilogue:
-      sub rbp, 8
       mov rsp, rbp
-      pop r15
       pop rbp
       ret
     .section .note.GNU-stack,"",@progbits

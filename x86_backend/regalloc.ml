@@ -57,7 +57,7 @@ let initialize_assignments root =
         update_assignment ~assignments ~var ~to_:(Reg forced)
       | X86_reg.Raw.Allocated (var, None) -> Hash_set.add don't_spill var
       | _ -> ()));
-  ~assignments, ~don't_spill
+  assignments, don't_spill
 ;;
 
 let run_sat
@@ -70,14 +70,14 @@ let run_sat
   ~class_
   =
   (* let dump_crap = dump_crap || true in *)
-  let reg_pool = Reg.allocable ~class_ |> Iarray.of_list in
+  let reg_pool = Reg.allocable ~class_ |> Array.of_list in
   let var_states =
     Reg_numbering.vars reg_numbering
     |> Hashtbl.data
     |> List.filter ~f:(fun state ->
       Reg.Class.equal (class_of_var state.var) class_)
   in
-  let sat_vars_per_var_id = Iarray.length reg_pool + 1 in
+  let sat_vars_per_var_id = Array.length reg_pool + 1 in
   (* if dump_crap *)
   (* then ( *)
   (*   let var_to_id = *)
@@ -100,10 +100,10 @@ let run_sat
       let reg = (var - 1) mod sat_vars_per_var_id in
       if reg = 0
       then var_id, `Spill
-      else var_id, `Assignment reg_pool.:(reg - 1)
+      else var_id, `Assignment reg_pool.(reg - 1)
     in
     let all_reg_assignments var_id =
-      Array.init (Iarray.length reg_pool) ~f:(reg_sat var_id)
+      Array.init (Array.length reg_pool) ~f:(reg_sat var_id)
     in
     let sat_constraints =
       let open Feel.Logic in
@@ -147,7 +147,7 @@ let run_sat
         | Some Assignment.Spill -> spill id
         | Some (Reg reg) ->
           (match
-             Iarray.findi reg_pool ~f:(fun _i reg' -> Reg.equal reg reg')
+             Array.findi reg_pool ~f:(fun _i reg' -> Reg.equal reg reg')
            with
            | None -> spill id
            | Some (i, _) -> reg_sat id i)
@@ -354,7 +354,7 @@ let run ?(dump_crap = false) ~fn_state (fn : Function.t) =
       ~root:fn.root
   in
   if dump_crap then Interference_graph.print interference_graph;
-  let ~assignments, ~don't_spill = initialize_assignments fn.root in
+  let assignments, don't_spill = initialize_assignments fn.root in
   List.iter Reg.Class.all ~f:(fun class_ ->
     run_sat
       ~dump_crap

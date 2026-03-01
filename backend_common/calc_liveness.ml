@@ -51,7 +51,7 @@ module M (A : Arch.S) = struct
       val block_instructions_with_liveness
         :  t
         -> block:Block.t
-        -> instructions:(Ir.t * Liveness.t) list * terminal:(Ir.t * Liveness.t)
+        -> (Ir.t * Liveness.t) list * (Ir.t * Liveness.t)
     end
   end
 
@@ -101,11 +101,11 @@ module M (A : Arch.S) = struct
 
       (* uses = uses that aren't yet defined in block *)
       let defs_and_uses ~(block : Block.t) =
-        let f (~defs, ~uses) (ir : Ir.t) =
+        let f (defs, uses) (ir : Ir.t) =
           let new_uses = Set.diff (uses_of_ir ir) defs in
           let uses = Set.union uses new_uses in
           let defs = Set.union defs (defs_of_ir ir) in
-          ~defs, ~uses
+          defs, uses
         in
         let defs =
           if not Arg.treat_block_args_as_defs
@@ -119,7 +119,7 @@ module M (A : Arch.S) = struct
         let acc =
           Instr_state.fold
             (Block.instructions block)
-            ~init:(~defs, ~uses:Int.Set.empty)
+            ~init:(defs, Int.Set.empty)
             ~f:(fun acc instr -> f acc (var_ir instr.Instr_state.ir))
         in
         f acc (var_ir (Block.terminal block).Instr_state.ir)
@@ -157,7 +157,7 @@ module M (A : Arch.S) = struct
       ;;
 
       let initialize_block_liveness t block =
-        let ~defs, ~uses = defs_and_uses ~block in
+        let defs, uses = defs_and_uses ~block in
         Hashtbl.set
           t.blocks
           ~key:block
@@ -219,7 +219,7 @@ module M (A : Arch.S) = struct
         let terminal =
           var_ir (Block.terminal block).Instr_state.ir, block_liveness.terminal
         in
-        ~instructions, ~terminal
+        instructions, terminal
       ;;
     end
   end

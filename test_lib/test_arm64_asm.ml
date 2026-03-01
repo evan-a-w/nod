@@ -56,23 +56,19 @@ let%expect_test "super triv lowers to assembly" =
     .text
     .globl root
     root:
-      mov x14, #32
+      mov x14, #16
       sub sp, sp, x14
-      str x27, [sp]
-      str x28, [sp, #8]
-      str x29, [sp, #16]
+      str x29, [sp]
       mov x29, sp
     root__a:
-      mov x27, #10
-      mov x28, #20
-      sub x28, x28, x27
-      mov x0, x28
+      mov x3, #10
+      mov x7, #20
+      sub x2, x7, x3
+      mov x0, x2
     root__root__epilogue:
       mov sp, x29
-      ldr x27, [sp]
-      ldr x28, [sp, #8]
-      ldr x29, [sp, #16]
-      mov x14, #32
+      ldr x29, [sp]
+      mov x14, #16
       add sp, sp, x14
       ret
     .section .note.GNU-stack,"",@progbits
@@ -86,16 +82,15 @@ let%expect_test "branches lower with labels" =
     .text
     .globl root
     root:
-      mov x14, #32
+      mov x14, #16
       sub sp, sp, x14
-      str x27, [sp]
-      str x28, [sp, #8]
-      str x29, [sp, #16]
+      str x28, [sp]
+      str x29, [sp, #8]
       mov x29, sp
     root__a:
-      mov x27, #10
-      mov x28, #20
-      sub x28, x28, x27
+      mov x3, #10
+      mov x7, #20
+      sub x2, x7, x3
       mov x14, #1
       cmp x14, #0
       b.eq root__intermediate_a_to_c
@@ -105,7 +100,7 @@ let%expect_test "branches lower with labels" =
       b root__c
     root__b:
       mov x14, #5
-      add x28, x28, x14
+      add x10, x2, x14
       mov x14, #1
       cmp x14, #0
       b.ne root__intermediate_b_to_end
@@ -117,20 +112,23 @@ let%expect_test "branches lower with labels" =
       b.ne root__intermediate_c_to_end
       b root__intermediate_c_to_end0
     root__intermediate_b_to_end:
+      mov x8, x10
       b root__end
     root__intermediate_b_to_end0:
+      mov x8, x10
       b root__end
     root__intermediate_c_to_end:
+      mov x8, x28
       b root__end
     root__intermediate_c_to_end0:
+      mov x8, x28
     root__end:
-      mov x0, x28
+      mov x0, x8
     root__root__epilogue:
       mov sp, x29
-      ldr x27, [sp]
-      ldr x28, [sp, #8]
-      ldr x29, [sp, #16]
-      mov x14, #32
+      ldr x28, [sp]
+      ldr x29, [sp, #8]
+      mov x14, #16
       add sp, sp, x14
       ret
     .section .note.GNU-stack,"",@progbits
@@ -144,50 +142,61 @@ let%expect_test "recursive fib" =
     .text
     .globl fib
     fib:
-      mov x14, #32
+      mov x14, #48
       sub sp, sp, x14
-      str x27, [sp]
-      str x28, [sp, #8]
-      str x29, [sp, #16]
-      str x30, [sp, #24]
+      str x19, [sp]
+      str x25, [sp, #8]
+      str x28, [sp, #16]
+      str x29, [sp, #24]
+      str x30, [sp, #32]
       mov x29, sp
-      mov x27, x0
+      mov x7, x0
     fib___root:
-      cmp x27, #0
+      cmp x7, #0
       b.eq fib__intermediate__root_to_ret_1
     fib__intermediate__root_to_check1_:
       b fib__check1_
     fib__intermediate__root_to_ret_1:
+      mov x1, x5
       b fib__ret_1
     fib__check1_:
       mov x14, #1
-      sub x28, x27, x14
-      cmp x28, #0
+      sub x2, x7, x14
+      cmp x2, #0
       b.eq fib__intermediate_check1__to_ret_1
     fib__intermediate_check1__to_rec:
       b fib__rec
     fib__intermediate_check1__to_ret_1:
+      mov x5, x2
     fib__ret_1:
-      mov x28, #1
-      mov x0, x28
+      mov x8, #1
+      mov x0, x8
       b fib__fib__epilogue
     fib__rec:
-      mov x0, x28
+      mov x0, x2
+      mov x14, #16
+      sub sp, sp, x14
+      str x2, [sp]
       bl fib
-      mov x27, x0
+      ldr x2, [sp]
+      mov x14, #16
+      add sp, sp, x14
+      mov x25, x0
       mov x14, #1
-      sub x28, x28, x14
+      sub x28, x2, x14
       mov x0, x28
       bl fib
-      add x28, x27, x0
-      mov x0, x28
+      mov x19, x0
+      add x10, x25, x19
+      mov x0, x10
     fib__fib__epilogue:
       mov sp, x29
-      ldr x27, [sp]
-      ldr x28, [sp, #8]
-      ldr x29, [sp, #16]
-      ldr x30, [sp, #24]
-      mov x14, #32
+      ldr x19, [sp]
+      ldr x25, [sp, #8]
+      ldr x28, [sp, #16]
+      ldr x29, [sp, #24]
+      ldr x30, [sp, #32]
+      mov x14, #48
       add sp, sp, x14
       ret
     .section .note.GNU-stack,"",@progbits
@@ -210,19 +219,17 @@ ret %result
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x28, [sp]
-      str x29, [sp, #8]
+      str x29, [sp]
       mov x29, sp
     root___root:
-      mov d27, #3
-      mov d28, #7
-      fadd d28, d27, d28
-      fcvtzs x28, d28
-      mov x0, x28
+      mov d3, #3
+      mov d24, #7
+      fadd d17, d3, d24
+      fcvtzs x1, d17
+      mov x0, x1
     root__root__epilogue:
       mov sp, x29
-      ldr x28, [sp]
-      ldr x29, [sp, #8]
+      ldr x29, [sp]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -262,25 +269,21 @@ root() {
     .text
     .globl root
     root:
-      mov x14, #32
+      mov x14, #16
       sub sp, sp, x14
-      str x27, [sp]
-      str x28, [sp, #8]
-      str x29, [sp, #16]
+      str x29, [sp]
       mov x29, sp
     root___root:
-      adr x28, g
-      ldr x27, [x28]
-      adr x28, pair
-      ldr x28, [x28, #8]
-      add x28, x27, x28
-      mov x0, x28
+      adr x3, g
+      ldr x7, [x3]
+      adr x2, pair
+      ldr x10, [x2, #8]
+      add x8, x7, x10
+      mov x0, x8
     root__root__epilogue:
       mov sp, x29
-      ldr x27, [sp]
-      ldr x28, [sp, #8]
-      ldr x29, [sp, #16]
-      mov x14, #32
+      ldr x29, [sp]
+      mov x14, #16
       add sp, sp, x14
       ret
     .section .note.GNU-stack,"",@progbits
@@ -308,26 +311,22 @@ root() {
     .text
     .globl root
     root:
-      mov x14, #32
+      mov x14, #16
       sub sp, sp, x14
-      str x27, [sp]
-      str x28, [sp, #8]
-      str x29, [sp, #16]
+      str x29, [sp]
       mov x29, sp
     root___root:
-      mov x27, #123
-      adr x28, g
-      str x27, [x28]
-      adr x28, g
-      ldr x28, [x28]
-      add x28, x28, x27
-      mov x0, x28
+      mov x3, #123
+      adr x7, g
+      str x3, [x7]
+      adr x2, g
+      ldr x10, [x2]
+      add x8, x10, x3
+      mov x0, x8
     root__root__epilogue:
       mov sp, x29
-      ldr x27, [sp]
-      ldr x28, [sp, #8]
-      ldr x29, [sp, #16]
-      mov x14, #32
+      ldr x29, [sp]
+      mov x14, #16
       add sp, sp, x14
       ret
     .section .note.GNU-stack,"",@progbits
@@ -358,19 +357,17 @@ root() {
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x28, [sp]
-      str x29, [sp, #8]
+      str x29, [sp]
       mov x29, sp
     root___root:
-      adr x28, buf
+      adr x3, buf
       mov x14, #8
-      add x28, x28, x14
-      ldr x28, [x28]
-      mov x0, x28
+      add x7, x3, x14
+      ldr x2, [x7]
+      mov x0, x2
     root__root__epilogue:
       mov sp, x29
-      ldr x28, [sp]
-      ldr x29, [sp, #8]
+      ldr x29, [sp]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -402,41 +399,38 @@ root() {
     id:
       mov x14, #16
       sub sp, sp, x14
-      str x28, [sp]
-      str x29, [sp, #8]
+      str x29, [sp]
       mov x29, sp
-      mov x28, x0
+      mov x7, x0
     id___root:
-      mov x28, #0
-      mov x0, x28
+      mov x2, x7
+      mov x10, #0
+      mov x0, x10
     id__id__epilogue:
       mov sp, x29
-      ldr x28, [sp]
-      ldr x29, [sp, #8]
+      ldr x29, [sp]
       mov x14, #16
       add sp, sp, x14
       ret
 
     .globl root
     root:
-      mov x14, #32
+      mov x14, #16
       sub sp, sp, x14
-      str x28, [sp]
-      str x29, [sp, #8]
-      str x30, [sp, #16]
+      str x29, [sp]
+      str x30, [sp, #8]
       mov x29, sp
     root___root:
-      adr x28, g
-      mov x0, x28
+      adr x3, g
+      mov x0, x3
       bl id
-      mov x28, #0
-      mov x0, x28
+      mov x2, #0
+      mov x0, x2
     root__root__epilogue:
       mov sp, x29
-      ldr x28, [sp]
-      ldr x29, [sp, #8]
-      ldr x30, [sp, #16]
-      mov x14, #32
+      ldr x29, [sp]
+      ldr x30, [sp, #8]
+      mov x14, #16
       add sp, sp, x14
       ret
     .section .note.GNU-stack,"",@progbits
@@ -485,16 +479,14 @@ root() {
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x28, [sp]
-      str x29, [sp, #8]
+      str x29, [sp]
       mov x29, sp
     root___root:
-      mov x28, #0
-      mov x0, x28
+      mov x3, #0
+      mov x0, x3
     root__root__epilogue:
       mov sp, x29
-      ldr x28, [sp]
-      ldr x29, [sp, #8]
+      ldr x29, [sp]
       mov x14, #16
       add sp, sp, x14
       ret

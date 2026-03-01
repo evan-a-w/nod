@@ -76,19 +76,18 @@ add %a:i64, %a, 4
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Move ((name a) (type_ I64)) (Lit 3))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block a) (args ())))
-               (if_false ((block b) (args ())))))))
-           (a
-            ((Add ((dest ((name a) (type_ I64))) (src1 (Lit 1)) (src2 (Lit 2))))))
-           (b
-            ((Add
-              ((dest ((name a) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
-               (src2 (Lit 4))))))))
-         (~labels (%root a b))))
+        (((%root
+           ((Move ((name a) (type_ I64)) (Lit 3))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block a) (args ())))
+              (if_false ((block b) (args ())))))))
+          (a
+           ((Add ((dest ((name a) (type_ I64))) (src1 (Lit 1)) (src2 (Lit 2))))))
+          (b
+           ((Add
+             ((dest ((name a) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
+              (src2 (Lit 4)))))))
+         (%root a b)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -115,21 +114,20 @@ end:
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Move ((name a) (type_ I64)) (Lit 3))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block a) (args ())))
-               (if_false ((block b) (args ())))))))
-           (a
-            ((Add ((dest ((name a) (type_ I64))) (src1 (Lit 1)) (src2 (Lit 2))))
-             (Branch (Uncond ((block end) (args ()))))))
-           (b
-            ((Add
-              ((dest ((name a) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
-               (src2 (Lit 4))))))
-           (end (Unreachable))))
-         (~labels (%root a b end))))
+        (((%root
+           ((Move ((name a) (type_ I64)) (Lit 3))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block a) (args ())))
+              (if_false ((block b) (args ())))))))
+          (a
+           ((Add ((dest ((name a) (type_ I64))) (src1 (Lit 1)) (src2 (Lit 2))))
+            (Branch (Uncond ((block end) (args ()))))))
+          (b
+           ((Add
+             ((dest ((name a) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
+              (src2 (Lit 4))))))
+          (end (Unreachable)))
+         (%root a b end)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -149,15 +147,14 @@ ret %ptr
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Move ((name len) (type_ I64)) (Lit 8))
-             (Alloca ((dest ((name ptr) (type_ Ptr))) (size (Lit 16))))
-             (Alloca
-              ((dest ((name dyn) (type_ Ptr)))
-               (size (Var ((name len) (type_ I64))))))
-             (Return (Var ((name ptr) (type_ Ptr))))))))
-         (~labels (%root))))
+        (((%root
+           ((Move ((name len) (type_ I64)) (Lit 8))
+            (Alloca ((dest ((name ptr) (type_ Ptr))) (size (Lit 16))))
+            (Alloca
+             ((dest ((name dyn) (type_ Ptr)))
+              (size (Var ((name len) (type_ I64))))))
+            (Return (Var ((name ptr) (type_ Ptr)))))))
+         (%root)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -174,12 +171,10 @@ ret %buf
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Alloca
-              ((dest ((name buf) (type_ (Ptr_typed I64)))) (size (Lit 8))))
-             (Return (Var ((name buf) (type_ (Ptr_typed I64)))))))))
-         (~labels (%root))))
+        (((%root
+           ((Alloca ((dest ((name buf) (type_ (Ptr_typed I64)))) (size (Lit 8))))
+            (Return (Var ((name buf) (type_ (Ptr_typed I64))))))))
+         (%root)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -197,14 +192,13 @@ ret %r0
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Call (callee (Direct bar))
-              (results (((name r0) (type_ I64)) ((name r1) (type_ I64))))
-              (args ((Var ((name a) (type_ I64))) (Lit 7))))
-             (Call (callee (Direct foo)) (results ()) (args ()))
-             (Return (Var ((name r0) (type_ I64))))))))
-         (~labels (%root))))
+        (((%root
+           ((Call (callee (Direct bar))
+             (results (((name r0) (type_ I64)) ((name r1) (type_ I64))))
+             (args ((Var ((name a) (type_ I64))) (Lit 7))))
+            (Call (callee (Direct foo)) (results ()) (args ()))
+            (Return (Var ((name r0) (type_ I64)))))))
+         (%root)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -225,26 +219,25 @@ memcpy %ptr, %ptr, (i64, (f64, i32))
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Alloca ((dest ((name ptr) (type_ Ptr))) (size (Lit 16))))
-             (Load_field
-              ((dest ((name hi) (type_ I64)))
-               (base (Var ((name ptr) (type_ Ptr)))) (type_ (Tuple (I64 F64)))
-               (indices (0))))
-             (Load_field
-              ((dest ((name lo) (type_ F64)))
-               (base (Var ((name ptr) (type_ Ptr)))) (type_ (Tuple (I64 F64)))
-               (indices (1))))
-             (Store_field
-              ((base (Var ((name ptr) (type_ Ptr))))
-               (src (Var ((name lo) (type_ F64)))) (type_ (Tuple (I64 F64)))
-               (indices (1))))
-             (Memcpy
-              ((dest (Var ((name ptr) (type_ Ptr))))
-               (src (Var ((name ptr) (type_ Ptr))))
-               (type_ (Tuple (I64 (Tuple (F64 I32)))))))))))
-         (~labels (%root))))
+        (((%root
+           ((Alloca ((dest ((name ptr) (type_ Ptr))) (size (Lit 16))))
+            (Load_field
+             ((dest ((name hi) (type_ I64)))
+              (base (Var ((name ptr) (type_ Ptr)))) (type_ (Tuple (I64 F64)))
+              (indices (0))))
+            (Load_field
+             ((dest ((name lo) (type_ F64)))
+              (base (Var ((name ptr) (type_ Ptr)))) (type_ (Tuple (I64 F64)))
+              (indices (1))))
+            (Store_field
+             ((base (Var ((name ptr) (type_ Ptr))))
+              (src (Var ((name lo) (type_ F64)))) (type_ (Tuple (I64 F64)))
+              (indices (1))))
+            (Memcpy
+             ((dest (Var ((name ptr) (type_ Ptr))))
+              (src (Var ((name ptr) (type_ Ptr))))
+              (type_ (Tuple (I64 (Tuple (F64 I32))))))))))
+         (%root)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -263,12 +256,11 @@ ret %a
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Move ((name a) (type_ I64)) (Lit 8))
-             (Alloca ((dest ((name buf) (type_ Ptr))) (size (Lit 16))))
-             (Return (Var ((name a) (type_ I64))))))))
-         (~labels (%root))))
+        (((%root
+           ((Move ((name a) (type_ I64)) (Lit 8))
+            (Alloca ((dest ((name buf) (type_ Ptr))) (size (Lit 16))))
+            (Return (Var ((name a) (type_ I64)))))))
+         (%root)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -310,30 +302,29 @@ let%expect_test "all examples" =
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((a
-            ((Move ((name x) (type_ I64)) (Lit 10))
-             (Move ((name y) (type_ I64)) (Lit 20))
-             (Sub
-              ((dest ((name z) (type_ I64))) (src1 (Var ((name y) (type_ I64))))
-               (src2 (Var ((name x) (type_ I64))))))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block b) (args ())))
-               (if_false ((block c) (args ())))))))
-           (b
-            ((Add
-              ((dest ((name z) (type_ I64))) (src1 (Var ((name z) (type_ I64))))
-               (src2 (Lit 5))))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
-               (if_false ((block end) (args ())))))))
-           (c
-            ((Move ((name z) (type_ I64)) (Lit 0))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
-               (if_false ((block end) (args ())))))))
-           (end ((Return (Var ((name z) (type_ I64))))))))
-         (~labels (a b c end))))
+        (((a
+           ((Move ((name x) (type_ I64)) (Lit 10))
+            (Move ((name y) (type_ I64)) (Lit 20))
+            (Sub
+             ((dest ((name z) (type_ I64))) (src1 (Var ((name y) (type_ I64))))
+              (src2 (Var ((name x) (type_ I64))))))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block b) (args ())))
+              (if_false ((block c) (args ())))))))
+          (b
+           ((Add
+             ((dest ((name z) (type_ I64))) (src1 (Var ((name z) (type_ I64))))
+              (src2 (Lit 5))))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
+              (if_false ((block end) (args ())))))))
+          (c
+           ((Move ((name z) (type_ I64)) (Lit 0))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
+              (if_false ((block end) (args ())))))))
+          (end ((Return (Var ((name z) (type_ I64)))))))
+         (a b c end)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -362,25 +353,24 @@ let%expect_test "all examples" =
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Move ((name a) (type_ I64)) (Lit 4))
-             (Move ((name b) (type_ I64)) (Lit 5))
-             (Mul
-              ((dest ((name c) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
-               (src2 (Var ((name b) (type_ I64))))))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block divide) (args ())))
-               (if_false ((block end) (args ())))))))
-           (divide
-            ((Div
-              ((dest ((name c) (type_ I64))) (src1 (Var ((name c) (type_ I64))))
-               (src2 (Lit 2))))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
-               (if_false ((block end) (args ())))))))
-           (end (Unreachable))))
-         (~labels (%root divide end))))
+        (((%root
+           ((Move ((name a) (type_ I64)) (Lit 4))
+            (Move ((name b) (type_ I64)) (Lit 5))
+            (Mul
+             ((dest ((name c) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
+              (src2 (Var ((name b) (type_ I64))))))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block divide) (args ())))
+              (if_false ((block end) (args ())))))))
+          (divide
+           ((Div
+             ((dest ((name c) (type_ I64))) (src1 (Var ((name c) (type_ I64))))
+              (src2 (Lit 2))))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
+              (if_false ((block end) (args ())))))))
+          (end (Unreachable)))
+         (%root divide end)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -407,19 +397,17 @@ let%expect_test "all examples" =
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((entry
-            ((Move ((name a) (type_ I64)) (Lit 100))
-             (Move ((name b) (type_ I64)) (Lit 6))
-             (Mod
-              ((dest ((name res) (type_ I64)))
-               (src1 (Var ((name a) (type_ I64))))
-               (src2 (Var ((name b) (type_ I64))))))
-             (Add
-              ((dest ((name res) (type_ I64)))
-               (src1 (Var ((name res) (type_ I64)))) (src2 (Lit 1))))
-             Unreachable))))
-         (~labels (entry))))
+        (((entry
+           ((Move ((name a) (type_ I64)) (Lit 100))
+            (Move ((name b) (type_ I64)) (Lit 6))
+            (Mod
+             ((dest ((name res) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
+              (src2 (Var ((name b) (type_ I64))))))
+            (Add
+             ((dest ((name res) (type_ I64)))
+              (src1 (Var ((name res) (type_ I64)))) (src2 (Lit 1))))
+            Unreachable)))
+         (entry)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -455,30 +443,29 @@ let%expect_test "all examples" =
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((%root
-            ((Move ((name i) (type_ I64)) (Lit 0))
-             (Move ((name sum) (type_ I64)) (Lit 0))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block loop) (args ())))
-               (if_false ((block loop) (args ())))))))
-           (end (Unreachable))
-           (loop
-            ((Add
-              ((dest ((name sum) (type_ I64)))
-               (src1 (Var ((name sum) (type_ I64))))
-               (src2 (Var ((name i) (type_ I64))))))
-             (Add
-              ((dest ((name i) (type_ I64))) (src1 (Var ((name i) (type_ I64))))
-               (src2 (Lit 1))))
-             (Sub
-              ((dest ((name cond) (type_ I64))) (src1 (Lit 10))
-               (src2 (Var ((name i) (type_ I64))))))
-             (Branch
-              (Cond (cond (Var ((name cond) (type_ I64))))
-               (if_true ((block loop) (args ())))
-               (if_false ((block end) (args ())))))))))
-         (~labels (%root loop end))))
+        (((%root
+           ((Move ((name i) (type_ I64)) (Lit 0))
+            (Move ((name sum) (type_ I64)) (Lit 0))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block loop) (args ())))
+              (if_false ((block loop) (args ())))))))
+          (end (Unreachable))
+          (loop
+           ((Add
+             ((dest ((name sum) (type_ I64)))
+              (src1 (Var ((name sum) (type_ I64))))
+              (src2 (Var ((name i) (type_ I64))))))
+            (Add
+             ((dest ((name i) (type_ I64))) (src1 (Var ((name i) (type_ I64))))
+              (src2 (Lit 1))))
+            (Sub
+             ((dest ((name cond) (type_ I64))) (src1 (Lit 10))
+              (src2 (Var ((name i) (type_ I64))))))
+            (Branch
+             (Cond (cond (Var ((name cond) (type_ I64))))
+              (if_true ((block loop) (args ())))
+              (if_false ((block end) (args ()))))))))
+         (%root loop end)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -517,37 +504,36 @@ let%expect_test "all examples" =
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((end (Unreachable))
-           (ifFalse
-            ((Add
-              ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
-               (src2 (Lit 10))))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
-               (if_false ((block end) (args ())))))))
-           (ifTrue
-            ((Move ((name x) (type_ I64)) (Lit 999))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
-               (if_false ((block end) (args ())))))))
-           (start
-            ((Move ((name x) (type_ I64)) (Lit 7))
-             (Move ((name y) (type_ I64)) (Lit 2))
-             (Mul
-              ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
-               (src2 (Lit 3))))
-             (Div
-              ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
-               (src2 (Var ((name y) (type_ I64))))))
-             (Sub
-              ((dest ((name cond) (type_ I64)))
-               (src1 (Var ((name y) (type_ I64)))) (src2 (Lit 2))))
-             (Branch
-              (Cond (cond (Var ((name cond) (type_ I64))))
-               (if_true ((block ifTrue) (args ())))
-               (if_false ((block ifFalse) (args ())))))))))
-         (~labels (start ifTrue ifFalse end))))
+        (((end (Unreachable))
+          (ifFalse
+           ((Add
+             ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
+              (src2 (Lit 10))))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
+              (if_false ((block end) (args ())))))))
+          (ifTrue
+           ((Move ((name x) (type_ I64)) (Lit 999))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
+              (if_false ((block end) (args ())))))))
+          (start
+           ((Move ((name x) (type_ I64)) (Lit 7))
+            (Move ((name y) (type_ I64)) (Lit 2))
+            (Mul
+             ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
+              (src2 (Lit 3))))
+            (Div
+             ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
+              (src2 (Var ((name y) (type_ I64))))))
+            (Sub
+             ((dest ((name cond) (type_ I64)))
+              (src1 (Var ((name y) (type_ I64)))) (src2 (Lit 2))))
+            (Branch
+             (Cond (cond (Var ((name cond) (type_ I64))))
+              (if_true ((block ifTrue) (args ())))
+              (if_false ((block ifFalse) (args ()))))))))
+         (start ifTrue ifFalse end)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -574,19 +560,17 @@ let%expect_test "all examples" =
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((entry
-            ((Move ((name a) (type_ I64)) (Lit 100))
-             (Move ((name b) (type_ I64)) (Lit 6))
-             (Mod
-              ((dest ((name res) (type_ I64)))
-               (src1 (Var ((name a) (type_ I64))))
-               (src2 (Var ((name b) (type_ I64))))))
-             (Add
-              ((dest ((name res) (type_ I64)))
-               (src1 (Var ((name res) (type_ I64)))) (src2 (Lit 1))))
-             (Return (Var ((name res) (type_ I64))))))))
-         (~labels (entry))))
+        (((entry
+           ((Move ((name a) (type_ I64)) (Lit 100))
+            (Move ((name b) (type_ I64)) (Lit 6))
+            (Mod
+             ((dest ((name res) (type_ I64))) (src1 (Var ((name a) (type_ I64))))
+              (src2 (Var ((name b) (type_ I64))))))
+            (Add
+             ((dest ((name res) (type_ I64)))
+              (src1 (Var ((name res) (type_ I64)))) (src2 (Lit 1))))
+            (Return (Var ((name res) (type_ I64)))))))
+         (entry)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))
@@ -625,37 +609,36 @@ let%expect_test "all examples" =
     ((root
       ((call_conv Default)
        (root
-        ((~instrs_by_label
-          ((end ((Return (Var ((name x) (type_ I64))))))
-           (ifFalse
-            ((Add
-              ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
-               (src2 (Lit 10))))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
-               (if_false ((block end) (args ())))))))
-           (ifTrue
-            ((Move ((name x) (type_ I64)) (Lit 999))
-             (Branch
-              (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
-               (if_false ((block end) (args ())))))))
-           (start
-            ((Move ((name x) (type_ I64)) (Lit 7))
-             (Move ((name y) (type_ I64)) (Lit 2))
-             (Mul
-              ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
-               (src2 (Lit 3))))
-             (Div
-              ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
-               (src2 (Var ((name y) (type_ I64))))))
-             (Sub
-              ((dest ((name cond) (type_ I64)))
-               (src1 (Var ((name y) (type_ I64)))) (src2 (Lit 2))))
-             (Branch
-              (Cond (cond (Var ((name cond) (type_ I64))))
-               (if_true ((block ifTrue) (args ())))
-               (if_false ((block ifFalse) (args ())))))))))
-         (~labels (start ifTrue ifFalse end))))
+        (((end ((Return (Var ((name x) (type_ I64))))))
+          (ifFalse
+           ((Add
+             ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
+              (src2 (Lit 10))))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
+              (if_false ((block end) (args ())))))))
+          (ifTrue
+           ((Move ((name x) (type_ I64)) (Lit 999))
+            (Branch
+             (Cond (cond (Lit 1)) (if_true ((block end) (args ())))
+              (if_false ((block end) (args ())))))))
+          (start
+           ((Move ((name x) (type_ I64)) (Lit 7))
+            (Move ((name y) (type_ I64)) (Lit 2))
+            (Mul
+             ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
+              (src2 (Lit 3))))
+            (Div
+             ((dest ((name x) (type_ I64))) (src1 (Var ((name x) (type_ I64))))
+              (src2 (Var ((name y) (type_ I64))))))
+            (Sub
+             ((dest ((name cond) (type_ I64)))
+              (src1 (Var ((name y) (type_ I64)))) (src2 (Lit 2))))
+            (Branch
+             (Cond (cond (Var ((name cond) (type_ I64))))
+              (if_true ((block ifTrue) (args ())))
+              (if_false ((block ifFalse) (args ()))))))))
+         (start ifTrue ifFalse end)))
        (args ()) (name root) (prologue ()) (epilogue ())
        (bytes_for_clobber_saves 0) (bytes_for_padding 0) (bytes_for_spills 0)
        (bytes_statically_alloca'd 0))))

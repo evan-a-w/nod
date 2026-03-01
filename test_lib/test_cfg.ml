@@ -26,7 +26,7 @@ let test s =
       program.Program.functions
       ~f:
         (fun
-          { Nod_ir.Function.root = ~root:_, ~blocks:_, ~in_order:blocks; _ } ->
+          { Nod_ir.Function.root = (_, _, blocks); _ } ->
         Nod_vec.iter blocks ~f:(fun block ->
           let instrs =
             Instr_state.to_ir_list (Block.instructions block)

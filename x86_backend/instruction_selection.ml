@@ -422,7 +422,6 @@ let ir_to_x86_ir ~this_call_conv t (ir : Ir.t) =
     let arg_infos =
       List.map args ~f:(operand_of_lit_or_var t ~class_:Class.I64)
     in
-    let arg_operands = List.map arg_infos ~f:snd in
     let reg_infos, stack_infos =
       List.split_n arg_infos (List.length gp_arg_regs)
     in
@@ -502,12 +501,15 @@ let ir_to_x86_ir ~this_call_conv t (ir : Ir.t) =
     @ [ CALL
           { callee = call_callee
           ; results = updated_results
-          ; args = arg_operands
+          (* CALL argument uses are already represented by pre-call moves/pushes.
+             Keeping them here can make Save_clobbers preserve dead caller values
+             in result registers (e.g. RAX), clobbering call results. *)
+          ; args = []
           }
       ]
-    @ post_moves
     @ post_pop
     @ [ restore_clobbers ]
+    @ post_moves
   | Alloca { dest; size = Lit i } -> [ alloca (Reg (Reg.unallocated dest)) i ]
   | Alloca { dest; size = Var v } ->
     [ sub (Reg Reg.rsp) (Reg (Reg.unallocated v))

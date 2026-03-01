@@ -47,7 +47,7 @@ module Instr = struct
     in
     let rec go current_label instrs_by_label ts =
       match ts with
-      | [] -> Ok (~current_label, ~instrs_by_label)
+      | [] -> Ok (current_label, instrs_by_label)
       | Ir ir :: rest ->
         Nod_vec.push instrs ir;
         go current_label instrs_by_label rest
@@ -63,9 +63,9 @@ module Instr = struct
     in
     match go root_name instrs_by_label ts with
     | Error _ as res -> res
-    | Ok (~current_label, ~instrs_by_label) ->
+    | Ok (current_label, instrs_by_label) ->
       let instrs_by_label = end_this_label current_label instrs_by_label in
-      Ok (~instrs_by_label, ~labels)
+      Ok (instrs_by_label, labels)
   ;;
 end
 

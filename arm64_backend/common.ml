@@ -15,7 +15,15 @@ module Reg = struct
     [@@deriving sexp, compare, hash, equal]
   end
 
-  include functor Comparable.Make
+  module T = struct
+    type nonrec t = t
+
+    let compare = [%compare: t]
+    let t_of_sexp = t_of_sexp
+    let sexp_of_t = sexp_of_t
+  end
+
+  include Comparable.Make (T)
 end
 
 module Arch_ir = struct
@@ -136,4 +144,10 @@ let replace_true_terminal ~fn_state (block : Block.t) new_true_terminal =
 
 let ( >> ) f g = Fn.compose g f
 
-include functor Nod_backend_common.Backend_common.M
+include
+  Nod_backend_common.Backend_common.M (struct
+    module Reg = Reg
+    module Arch_ir = Arch_ir
+
+    let to_arch_irs = to_arch_irs
+  end)

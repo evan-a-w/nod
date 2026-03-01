@@ -310,12 +310,14 @@ let extract_unnamed_let expr =
     (match item.pstr_desc with
      | Pstr_eval (inner, _) ->
        (match inner.pexp_desc with
-        | Pexp_let (Immutable, Nonrecursive, [ binding ], body) ->
+        | Pexp_let (Nonrecursive, [ binding ], body) ->
           Some (binding, body)
-        | Pexp_let (Mutable, _, _, _) ->
-          errorf ~loc:expr.pexp_loc "nod: let%%unnamed does not support mutable"
-        | Pexp_let (_, Recursive, _, _) ->
+        | Pexp_let (Recursive, _, _) ->
           errorf ~loc:expr.pexp_loc "nod: let%%unnamed does not support rec"
+        | Pexp_let (Nonrecursive, _, _) ->
+          errorf
+            ~loc:expr.pexp_loc
+            "nod: let%%unnamed must be followed by a single let binding"
         | _ ->
           errorf
             ~loc:expr.pexp_loc
@@ -334,7 +336,7 @@ let extract_unnamed_let expr =
 let rec pat_var_name pat =
   match pat.ppat_desc with
   | Ppat_var { txt = name; _ } -> Some name
-  | Ppat_constraint (pat', _, _) -> pat_var_name pat'
+  | Ppat_constraint (pat', _) -> pat_var_name pat'
   | _ -> None
 ;;
 
@@ -347,10 +349,7 @@ type arg =
 let arg_of_pat pat =
   let type_ =
     match pat.ppat_desc with
-    | Ppat_constraint (_, ct_opt, _) ->
-      (match ct_opt with
-       | Some ct -> arg_type_of_core_type ~allow_expr:false ct
-       | None -> I64)
+    | Ppat_constraint (_, ct) -> arg_type_of_core_type ~allow_expr:false ct
     | _ -> I64
   in
   match pat_var_name pat with
@@ -408,7 +407,7 @@ let rec translate ~add_instr expr =
         [%e body_expr]])
   | None ->
     (match expr.pexp_desc with
-     | Pexp_let (Immutable, Nonrecursive, [ binding ], body) ->
+     | Pexp_let (Nonrecursive, [ binding ], body) ->
        (* Regular let - add name argument (was let%named behavior) *)
        let pat = binding.pvb_pat in
        let name =
@@ -430,11 +429,9 @@ let rec translate ~add_instr expr =
            let [%p bound_pat] = [%e rhs] in
            [%e add_expr];
            [%e body_expr]])
-     | Pexp_let (Mutable, _, _, _) ->
-       errorf ~loc "nod: mutable let bindings are not supported"
-     | Pexp_let (Immutable, Nonrecursive, _, _) ->
+     | Pexp_let (Nonrecursive, _, _) ->
        errorf ~loc "nod: let bindings must be single bindings"
-     | Pexp_let (_, Recursive, _, _) ->
+     | Pexp_let (Recursive, _, _) ->
        errorf ~loc "nod: recursive let bindings are not supported"
      | Pexp_sequence (e1, e2) ->
        let emit_expr = emit ~add_instr e1 in
@@ -488,37 +485,23 @@ and emit ~add_instr expr =
 ;;
 
 let collect_fun expr =
-  let param_pat param =
-    match param.pparam_desc with
-    | Pparam_val (Nolabel, None, pat) -> pat
-    | Pparam_val (Nolabel, Some _, _) ->
-      errorf
-        ~loc:param.pparam_loc
-        "nod: optional default arguments are not supported"
-    | Pparam_val (Labelled _, _, _) ->
-      errorf ~loc:param.pparam_loc "nod: labelled arguments are not supported"
-    | Pparam_val (Optional _, _, _) ->
-      errorf ~loc:param.pparam_loc "nod: optional arguments are not supported"
-    | Pparam_newtype _ ->
-      errorf ~loc:param.pparam_loc "nod: newtype arguments are not supported"
-  in
-  let body_expr_of_function ~loc = function
-    | Pfunction_body expr -> expr
-    | Pfunction_cases _ -> errorf ~loc "nod: function cases are not supported"
-  in
   let rec go acc expr =
     match expr.pexp_desc with
-    | Pexp_function (params, fn_constraint, body) ->
-      (match fn_constraint.ret_type_constraint with
-       | None -> ()
-       | Some _ ->
-         errorf
-           ~loc:expr.pexp_loc
-           "nod: function return type constraints are not supported");
-      let params = List.map param_pat params in
-      let acc = List.rev_append params acc in
-      let body_expr = body_expr_of_function ~loc:expr.pexp_loc body in
-      go acc body_expr
+    | Pexp_fun (Nolabel, Some _, _, _) ->
+      errorf
+        ~loc:expr.pexp_loc
+        "nod: optional default arguments are not supported"
+    | Pexp_fun (Labelled _, _, _, _) ->
+      errorf ~loc:expr.pexp_loc "nod: labelled arguments are not supported"
+    | Pexp_fun (Optional _, _, _, _) ->
+      errorf ~loc:expr.pexp_loc "nod: optional arguments are not supported"
+    | Pexp_fun (Nolabel, None, pat, body) -> go (pat :: acc) body
+    | Pexp_newtype (_, _) ->
+      errorf ~loc:expr.pexp_loc "nod: newtype arguments are not supported"
+    | Pexp_constraint (_, _) ->
+      errorf
+        ~loc:expr.pexp_loc
+        "nod: function return type constraints are not supported"
     | _ -> List.rev acc, expr
   in
   go [] expr

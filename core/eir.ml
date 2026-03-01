@@ -16,7 +16,7 @@ let set_entry_block_args program ~state =
   Map.iteri program.Program.functions ~f:(fun ~key:name ~data:fn ->
     let root_data = Function.root fn in
     let args = Function.args fn in
-    let ~root:block, ~blocks:_, ~in_order:_ = root_data in
+    let block, _, _ = root_data in
     Fn_state.set_block_args
       (State.fn_state state name)
       ~block
@@ -37,7 +37,7 @@ let type_check_block block =
   Ir.check_types (Fn_state.var_ir (Block.terminal block).Instr_state.ir)
 ;;
 
-let type_check_cfg (~root, ~blocks:_, ~in_order:_) =
+let type_check_cfg (root, _, _) =
   let open Result.Let_syntax in
   let seen = String.Hash_set.create () in
   let rec go block =
@@ -70,7 +70,7 @@ let lower_aggregate_program program ~state =
     ~f:(fun ~key:name ~data:fn acc ->
       let open Result.Let_syntax in
       let%bind () = acc in
-      let ~root:block, ~blocks:_, ~in_order:_ = Function.root fn in
+      let block, _, _ = Function.root fn in
       Ir.lower_aggregates ~fn_state:(State.fn_state state name) ~root:block)
   |> Result.map ~f:(fun () -> program)
 ;;

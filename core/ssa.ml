@@ -417,7 +417,7 @@ let rename_into_ssa t =
   t
 ;;
 
-let create ~fn_state ?(mem2reg = false) (~root, ~blocks:_, ~in_order:_) =
+let create ~fn_state ?(mem2reg = false) (root, _, _) =
   Analysis.Def_use.create ~fn_state root
   |> with_idom_tree
   |> insert_phi_args

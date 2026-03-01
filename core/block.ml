@@ -38,8 +38,18 @@ let create ~id_hum ~terminal =
   }
 ;;
 
-include functor Comparable.Make
-include functor Hashable.Make
+module T = struct
+  type nonrec t = t
+
+  let compare = [%compare: t]
+  let hash = [%hash: t]
+  let hash_fold_t = [%hash_fold: t]
+  let t_of_sexp = t_of_sexp
+  let sexp_of_t = sexp_of_t
+end
+
+include Comparable.Make (T)
+include Hashable.Make (T)
 
 let iter root ~f =
   let seen = Hash_set.create () in
@@ -113,8 +123,18 @@ let to_sexp_verbose root =
 module Pair = struct
   type nonrec t = t * t [@@deriving compare, hash, sexp]
 
-  include functor Comparable.Make
-  include functor Hashable.Make
+  module T = struct
+    type nonrec t = t
+
+    let compare = [%compare: t]
+    let hash = [%hash: t]
+    let hash_fold_t = [%hash_fold: t]
+    let t_of_sexp = t_of_sexp
+    let sexp_of_t = sexp_of_t
+  end
+
+  include Comparable.Make (T)
+  include Hashable.Make (T)
 end
 
 module Expert = struct

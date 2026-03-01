@@ -15,7 +15,7 @@ let default_clobbers =
   Core.Set.diff all_physical callee_saved
 ;;
 
-let regs_to_save ~state ~call_fn ~live_out =
+let regs_to_save ~state ~call_fn ~live_across_call =
   let callee_clobbers =
     match call_fn with
     | Some fn ->
@@ -25,7 +25,7 @@ let regs_to_save ~state ~call_fn ~live_out =
     | None -> default_clobbers
   in
   (* TODO: I think this is fine to not filter for [should_save], because the phys calc liveness turns defs into the should save defs etc. This isn't that obvious though *)
-  Core.Set.to_list (Core.Set.inter callee_clobbers live_out)
+  Core.Set.to_list (Core.Set.inter callee_clobbers live_across_call)
 ;;
 
 let rec find_following_call
@@ -39,8 +39,8 @@ let rec find_following_call
     match Nod_vec.get instructions start with
     | X86 (CALL { callee; _ }) ->
       (match callee with
-       | X86_ir.Call_callee.Direct fn -> Some (Some fn)
-       | X86_ir.Call_callee.Indirect _ -> Some None)
+       | X86_ir.Call_callee.Direct fn -> Some (start, Some fn)
+       | X86_ir.Call_callee.Indirect _ -> Some (start, None))
     | _ -> find_following_call ~start:(start + 1) ~len ~instructions)
 ;;
 
@@ -162,20 +162,34 @@ let save_and_restore_around_calls
       let ir = Nod_vec.get instructions idx in
       (match ir with
        | Nod_ir.Ir.X86 Save_clobbers ->
-         let liveness_at_instr = Nod_vec.get block_state.instructions idx in
-         let call_fn =
+         let call_idx, call_fn =
            match find_following_call ~start:(idx + 1) ~len ~instructions with
-           | Some fn -> fn
+           | Some call_info -> call_info
            | None -> failwith "Save_clobbers without following CALL"
+         in
+         let liveness_at_call = Nod_vec.get block_state.instructions call_idx in
+         let call_defs =
+           match var_ir (Nod_vec.get instructions call_idx) with
+           | Nod_ir.Ir.X86 call_ir -> X86_ir.reg_defs call_ir |> Reg.Set.of_list
+           | _ -> failwith "expected x86 call after Save_clobbers"
+         in
+         let live_across_call =
+           Core.Set.inter
+             (Liveness.live_in' liveness_at_call |> Reg.Set.of_list)
+             (Liveness.live_out' liveness_at_call |> Reg.Set.of_list)
+           |> fun regs -> Core.Set.diff regs call_defs
          in
          let regs =
            regs_to_save
              ~state
              ~call_fn
-             ~live_out:(Liveness.live_out' liveness_at_instr |> Reg.Set.of_list)
+             ~live_across_call
          in
          let sub_for_align =
-           let m = Stack.length pending * 8 mod 16 in
+           (* Keep call sites 16-byte aligned after pushing saved clobbers.
+              The call lowering pass handles argument pushes assuming this
+              save/restore wrapper leaves RSP aligned. *)
+           let m = List.length regs * 8 mod 16 in
            if Int.(m = 0) then 0 else 16 - m
          in
          Stack.push pending (regs, sub_for_align);

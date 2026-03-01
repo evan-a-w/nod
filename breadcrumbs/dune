@@ -1,5 +1,4 @@
 (library
  (name nod_breadcrumbs)
  (public_name nod.breadcrumbs)
- (flags
-  (:standard -extension-universe beta)))
+ (flags (:standard)))

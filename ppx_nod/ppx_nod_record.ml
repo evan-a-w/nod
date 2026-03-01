@@ -47,7 +47,6 @@ let generate_record_type ~loc type_name (fields : record_field list) =
     ; pld_type = type_repr_type
     ; pld_loc = loc
     ; pld_attributes = []
-    ; pld_modalities = []
     }
   in
   let accessor_fields =
@@ -69,7 +68,6 @@ let generate_record_type ~loc type_name (fields : record_field list) =
               ]
         ; pld_loc = loc
         ; pld_attributes = []
-        ; pld_modalities = []
         })
       fields
   in
@@ -177,7 +175,6 @@ let generate_record_sig ~loc type_name (fields : record_field list) =
     ; pld_type = type_repr_type
     ; pld_loc = loc
     ; pld_attributes = []
-    ; pld_modalities = []
     }
   in
   let accessor_fields =
@@ -199,7 +196,6 @@ let generate_record_sig ~loc type_name (fields : record_field list) =
               ]
         ; pld_loc = loc
         ; pld_attributes = []
-        ; pld_modalities = []
         })
       fields
   in
