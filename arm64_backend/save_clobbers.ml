@@ -64,6 +64,10 @@ let align_stack (bytes : int) =
   if Int.(bytes % 16 = 0) then bytes else bytes + (16 - (bytes % 16))
 ;;
 
+let align_bytes bytes ~to_ =
+  if Int.(bytes % to_ = 0) then bytes else bytes + (to_ - (bytes % to_))
+;;
+
 let imm_of_int n = Int64.of_int n |> Arm64_ir.Imm
 let sp_operand = Arm64_ir.Reg Reg.sp
 
@@ -122,16 +126,17 @@ let save_and_restore_in_prologue_and_epilogue
     fn.bytes_for_clobber_saves <- bytes_for_clobber_saves;
     let prologue = Option.value_exn fn.prologue in
     let epilogue = Option.value_exn fn.epilogue in
-    let header_bytes_excl_clobber_saves =
+    let header_bytes_base =
       fn.bytes_statically_alloca'd + fn.bytes_for_spills
+    in
+    let header_bytes_excl_clobber_saves =
+      align_bytes header_bytes_base ~to_:8
     in
     let total_stack_usage =
       header_bytes_excl_clobber_saves + bytes_for_clobber_saves
     in
     let aligned_stack_usage =
-      if Int.(total_stack_usage % 16 = 0)
-      then total_stack_usage
-      else total_stack_usage + (16 - (total_stack_usage % 16))
+      align_bytes total_stack_usage ~to_:16
     in
     let header_bytes_excl_clobber_saves =
       header_bytes_excl_clobber_saves + (aligned_stack_usage - total_stack_usage)
@@ -151,7 +156,7 @@ let save_and_restore_in_prologue_and_epilogue
           (to_value
              (store_reg_at_sp
                 reg
-                (offset + fn.bytes_for_spills + fn.bytes_statically_alloca'd))));
+                (offset + header_bytes_excl_clobber_saves))));
       Nod_vec.push new_prologue (to_value move_fp_to_sp);
       Nod_vec.append
         new_prologue
@@ -179,7 +184,7 @@ let save_and_restore_in_prologue_and_epilogue
          @ List.map save_slots ~f:(fun (reg, offset) ->
            load_reg_from_sp
              reg
-             (offset + fn.bytes_for_spills + fn.bytes_statically_alloca'd))
+             (offset + header_bytes_excl_clobber_saves))
          @
          if Int.(aligned_stack_usage > 0)
          then [ add_sp aligned_stack_usage ]

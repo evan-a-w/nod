@@ -58,7 +58,7 @@ let%expect_test "super triv lowers to assembly" =
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x29, [sp]
+      str x29, [sp, #8]
       mov x29, sp
     root__a:
       mov x3, #10
@@ -67,7 +67,7 @@ let%expect_test "super triv lowers to assembly" =
       mov x0, x2
     root__root__epilogue:
       mov sp, x29
-      ldr x29, [sp]
+      ldr x29, [sp, #8]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -144,11 +144,11 @@ let%expect_test "recursive fib" =
     fib:
       mov x14, #48
       sub sp, sp, x14
-      str x19, [sp]
-      str x25, [sp, #8]
-      str x28, [sp, #16]
-      str x29, [sp, #24]
-      str x30, [sp, #32]
+      str x19, [sp, #8]
+      str x25, [sp, #16]
+      str x28, [sp, #24]
+      str x29, [sp, #32]
+      str x30, [sp, #40]
       mov x29, sp
       mov x7, x0
     fib___root:
@@ -191,11 +191,11 @@ let%expect_test "recursive fib" =
       mov x0, x10
     fib__fib__epilogue:
       mov sp, x29
-      ldr x19, [sp]
-      ldr x25, [sp, #8]
-      ldr x28, [sp, #16]
-      ldr x29, [sp, #24]
-      ldr x30, [sp, #32]
+      ldr x19, [sp, #8]
+      ldr x25, [sp, #16]
+      ldr x28, [sp, #24]
+      ldr x29, [sp, #32]
+      ldr x30, [sp, #40]
       mov x14, #48
       add sp, sp, x14
       ret
@@ -219,7 +219,7 @@ ret %result
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x29, [sp]
+      str x29, [sp, #8]
       mov x29, sp
     root___root:
       mov d3, #3
@@ -229,7 +229,7 @@ ret %result
       mov x0, x1
     root__root__epilogue:
       mov sp, x29
-      ldr x29, [sp]
+      ldr x29, [sp, #8]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -271,7 +271,7 @@ root() {
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x29, [sp]
+      str x29, [sp, #8]
       mov x29, sp
     root___root:
       adr x3, g
@@ -282,7 +282,7 @@ root() {
       mov x0, x8
     root__root__epilogue:
       mov sp, x29
-      ldr x29, [sp]
+      ldr x29, [sp, #8]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -313,7 +313,7 @@ root() {
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x29, [sp]
+      str x29, [sp, #8]
       mov x29, sp
     root___root:
       mov x3, #123
@@ -325,7 +325,7 @@ root() {
       mov x0, x8
     root__root__epilogue:
       mov sp, x29
-      ldr x29, [sp]
+      ldr x29, [sp, #8]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -357,7 +357,7 @@ root() {
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x29, [sp]
+      str x29, [sp, #8]
       mov x29, sp
     root___root:
       adr x3, buf
@@ -367,7 +367,7 @@ root() {
       mov x0, x2
     root__root__epilogue:
       mov sp, x29
-      ldr x29, [sp]
+      ldr x29, [sp, #8]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -399,7 +399,7 @@ root() {
     id:
       mov x14, #16
       sub sp, sp, x14
-      str x29, [sp]
+      str x29, [sp, #8]
       mov x29, sp
       mov x7, x0
     id___root:
@@ -408,7 +408,7 @@ root() {
       mov x0, x10
     id__id__epilogue:
       mov sp, x29
-      ldr x29, [sp]
+      ldr x29, [sp, #8]
       mov x14, #16
       add sp, sp, x14
       ret
@@ -479,14 +479,14 @@ root() {
     root:
       mov x14, #16
       sub sp, sp, x14
-      str x29, [sp]
+      str x29, [sp, #8]
       mov x29, sp
     root___root:
       mov x3, #0
       mov x0, x3
     root__root__epilogue:
       mov sp, x29
-      ldr x29, [sp]
+      ldr x29, [sp, #8]
       mov x14, #16
       add sp, sp, x14
       ret

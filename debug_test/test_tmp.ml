@@ -818,17 +818,17 @@ let%expect_test "debug borked opt x86" =
             (ir
              (Arm64
               (Store (src (Reg ((reg X19) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 0))))))
+               (addr (Mem ((reg SP) (class_ I64)) 8))))))
            ((id (Instr_id 29))
             (ir
              (Arm64
               (Store (src (Reg ((reg X29) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 8))))))
+               (addr (Mem ((reg SP) (class_ I64)) 16))))))
            ((id (Instr_id 30))
             (ir
              (Arm64
               (Store (src (Reg ((reg X30) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 16))))))
+               (addr (Mem ((reg SP) (class_ I64)) 24))))))
            ((id (Instr_id 31))
             (ir
              (Arm64
@@ -895,17 +895,17 @@ let%expect_test "debug borked opt x86" =
             (ir
              (Arm64
               (Load (dst ((reg X19) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 0))))))
+               (addr (Mem ((reg SP) (class_ I64)) 8))))))
            ((id (Instr_id 35))
             (ir
              (Arm64
               (Load (dst ((reg X29) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 8))))))
+               (addr (Mem ((reg SP) (class_ I64)) 16))))))
            ((id (Instr_id 36))
             (ir
              (Arm64
               (Load (dst ((reg X30) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 16))))))
+               (addr (Mem ((reg SP) (class_ I64)) 24))))))
            ((id (Instr_id 37))
             (ir
              (Arm64
@@ -934,27 +934,27 @@ let%expect_test "debug borked opt x86" =
             (ir
              (Arm64
               (Store (src (Reg ((reg X19) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 0))))))
+               (addr (Mem ((reg SP) (class_ I64)) 8))))))
            ((id (Instr_id 28))
             (ir
              (Arm64
               (Store (src (Reg ((reg X23) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 8))))))
+               (addr (Mem ((reg SP) (class_ I64)) 16))))))
            ((id (Instr_id 27))
             (ir
              (Arm64
               (Store (src (Reg ((reg X24) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 16))))))
+               (addr (Mem ((reg SP) (class_ I64)) 24))))))
            ((id (Instr_id 26))
             (ir
              (Arm64
               (Store (src (Reg ((reg X25) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 24))))))
+               (addr (Mem ((reg SP) (class_ I64)) 32))))))
            ((id (Instr_id 25))
             (ir
              (Arm64
               (Store (src (Reg ((reg X29) (class_ I64))))
-               (addr (Mem ((reg SP) (class_ I64)) 32))))))
+               (addr (Mem ((reg SP) (class_ I64)) 40))))))
            ((id (Instr_id 24))
             (ir
              (Arm64
@@ -1130,27 +1130,27 @@ let%expect_test "debug borked opt x86" =
             (ir
              (Arm64
               (Load (dst ((reg X19) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 0))))))
+               (addr (Mem ((reg SP) (class_ I64)) 8))))))
            ((id (Instr_id 48))
             (ir
              (Arm64
               (Load (dst ((reg X23) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 8))))))
+               (addr (Mem ((reg SP) (class_ I64)) 16))))))
            ((id (Instr_id 49))
             (ir
              (Arm64
               (Load (dst ((reg X24) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 16))))))
+               (addr (Mem ((reg SP) (class_ I64)) 24))))))
            ((id (Instr_id 50))
             (ir
              (Arm64
               (Load (dst ((reg X25) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 24))))))
+               (addr (Mem ((reg SP) (class_ I64)) 32))))))
            ((id (Instr_id 51))
             (ir
              (Arm64
               (Load (dst ((reg X29) (class_ I64)))
-               (addr (Mem ((reg SP) (class_ I64)) 32))))))
+               (addr (Mem ((reg SP) (class_ I64)) 40))))))
            ((id (Instr_id 52))
             (ir
              (Arm64

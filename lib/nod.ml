@@ -315,13 +315,14 @@ let execute_asm
            compiler
            ([ "-Wall"; "-Werror"; "-O0" ]
             @ arch_args
-            @ [ "main.c"; "program.s"; "-o"; "program" ]));
+            @ [ "main.c"; "program.s"; "-o"; "program" ])
+         ^ " > /dev/null 2> /dev/null");
       let output_file = "stdout.txt" in
       let output_path = Filename.concat temp_dir output_file in
       run_shell_runtime
         ~cwd:temp_dir
         (sprintf
-           "%s > %s"
+           "%s > %s 2> /dev/null"
            (quote_command "./program" [])
            (Filename.quote output_file));
       In_channel.read_all output_path |> String.strip)
